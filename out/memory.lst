@@ -1,0 +1,479 @@
+                                      1 ;--------------------------------------------------------
+                                      2 ; File Created by SDCC : free open source ISO C Compiler
+                                      3 ; Version 4.6.0 #16555 (MINGW64)
+                                      4 ;--------------------------------------------------------
+                                      5 	.module memory
+                                      6 	
+                                      7 	.optsdcc -mz80 sdcccall(1)
+                                      8 ;--------------------------------------------------------
+                                      9 ; Public variables in this module
+                                     10 ;--------------------------------------------------------
+                                     11 	.globl _Mem_DynamicMerge
+                                     12 	.globl _g_MemChunkRoot
+                                     13 	.globl _g_StackAddress
+                                     14 	.globl _Mem_GetStackAddress
+                                     15 	.globl _Mem_Set_16b
+                                     16 	.globl _Mem_DynamicInitialize
+                                     17 	.globl _Mem_DynamicAlloc
+                                     18 	.globl _Mem_DynamicFree
+                                     19 ;--------------------------------------------------------
+                                     20 ; special function registers
+                                     21 ;--------------------------------------------------------
+                                     22 ;--------------------------------------------------------
+                                     23 ; ram data
+                                     24 ;--------------------------------------------------------
+                                     25 	.area _DATA
+    00000000                         26 _g_StackAddress::
+    00000000                         27 	.ds 2
+                                     28 ;--------------------------------------------------------
+                                     29 ; ram data
+                                     30 ;--------------------------------------------------------
+                                     31 	.area _INITIALIZED
+    00000000                         32 _g_MemChunkRoot::
+    00000000                         33 	.ds 2
+                                     34 ;--------------------------------------------------------
+                                     35 ; absolute ram data
+                                     36 ;--------------------------------------------------------
+                                     37 	.area _DABS (ABS)
+                                     38 	.area _DABS (ABS)
+                                     39 ;--------------------------------------------------------
+                                     40 ; global & static initialisations
+                                     41 ;--------------------------------------------------------
+                                     42 	.area _HOME
+                                     43 	.area _GSINIT
+                                     44 	.area _GSFINAL
+                                     45 	.area _GSINIT
+                                     46 ;--------------------------------------------------------
+                                     47 ; Home
+                                     48 ;--------------------------------------------------------
+                                     49 	.area _HOME
+                                     50 	.area _HOME
+                                     51 ;--------------------------------------------------------
+                                     52 ; code
+                                     53 ;--------------------------------------------------------
+                                     54 	.area _CODE
+                                     55 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:29: u16 Mem_GetStackAddress() __NAKED
+                                     56 ;	---------------------------------
+                                     57 ; Function Mem_GetStackAddress
+                                     58 ; ---------------------------------
+    00000000                         59 _Mem_GetStackAddress::
+                                     60 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:35: __endasm;
+    00000000 ED 73r00r00      [20]   61 	ld (_g_StackAddress), sp
+    00000004 ED 5Br00r00      [20]   62 	ld de, (_g_StackAddress)
+    00000008 C9               [10]   63 	ret
+                                     64 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:36: }
+                                     65 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:152: void Mem_Set_16b(u16 val, void* dest, u16 size) __NAKED
+                                     66 ;	---------------------------------
+                                     67 ; Function Mem_Set_16b
+                                     68 ; ---------------------------------
+    00000009                         69 _Mem_Set_16b::
+                                     70 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:187: __endasm;
+    00000009 D5               [11]   71 	push de
+    0000000A EB               [ 4]   72 	ex de, hl
+    0000000B 73               [ 7]   73 	ld (hl), e
+    0000000C 23               [ 6]   74 	inc hl
+    0000000D 72               [ 7]   75 	ld (hl), d
+    0000000E 23               [ 6]   76 	inc hl
+    0000000F EB               [ 4]   77 	ex de, hl
+    00000010 E1               [10]   78 	pop hl
+    00000011 FD E1            [14]   79 	pop iy
+    00000013 C1               [10]   80 	pop bc
+    00000014 0B               [ 6]   81 	dec bc
+    00000015 0B               [ 6]   82 	dec bc
+    00000016 ED B0            [21]   83 	ldir
+    00000018                         84 mem_fill16_end:
+    00000018 FD E9            [ 8]   85 	jp (iy)
+                                     86 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:188: }
+                                     87 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:262: void Mem_DynamicInitialize(void* base, u16 size)
+                                     88 ;	---------------------------------
+                                     89 ; Function Mem_DynamicInitialize
+                                     90 ; ---------------------------------
+    0000001A                         91 _Mem_DynamicInitialize::
+                                     92 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:264: g_MemChunkRoot = (MemChunkHeader*)base;
+                                     93 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:265: g_MemChunkRoot->Size = (size - sizeof(MemChunkHeader)) | MEM_CHUNK_FREE;
+    0000001A 22r00r00         [16]   94 	ld	(_g_MemChunkRoot), hl
+    0000001D 7B               [ 4]   95 	ld	a, e
+    0000001E C6 FC            [ 7]   96 	add	a, #0xfc
+    00000020 4F               [ 4]   97 	ld	c, a
+    00000021 7A               [ 4]   98 	ld	a, d
+    00000022 CE FF            [ 7]   99 	adc	a, #0xff
+    00000024 F6 80            [ 7]  100 	or	a, #0x80
+    00000026 47               [ 4]  101 	ld	b, a
+    00000027 71               [ 7]  102 	ld	(hl), c
+    00000028 23               [ 6]  103 	inc	hl
+    00000029 70               [ 7]  104 	ld	(hl), b
+                                    105 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:266: g_MemChunkRoot->Next = NULL;
+    0000002A 2Ar00r00         [16]  106 	ld	hl, (_g_MemChunkRoot)
+    0000002D 23               [ 6]  107 	inc	hl
+    0000002E 23               [ 6]  108 	inc	hl
+    0000002F AF               [ 4]  109 	xor	a, a
+    00000030 77               [ 7]  110 	ld	(hl), a
+    00000031 23               [ 6]  111 	inc	hl
+    00000032 77               [ 7]  112 	ld	(hl), a
+                                    113 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:267: }
+    00000033 C9               [10]  114 	ret
+                                    115 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:271: void* Mem_DynamicAlloc(u16 size)
+                                    116 ;	---------------------------------
+                                    117 ; Function Mem_DynamicAlloc
+                                    118 ; ---------------------------------
+    00000034                        119 _Mem_DynamicAlloc::
+    00000034 DD E5            [15]  120 	push	ix
+    00000036 DD 21 00 00      [14]  121 	ld	ix,	#0
+    0000003A DD 39            [15]  122 	add	ix, sp
+    0000003C FD 21 EE FF      [14]  123 	ld	iy, #-18
+    00000040 FD 39            [15]  124 	add	iy, sp
+    00000042 FD F9            [10]  125 	ld	sp, iy
+    00000044 DD 75 FE         [19]  126 	ld	-2 (ix), l
+    00000047 DD 74 FF         [19]  127 	ld	-1 (ix), h
+                                    128 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:278: MemChunkHeader* chunk = g_MemChunkRoot;
+    0000004A 2Ar00r00         [16]  129 	ld	hl, (_g_MemChunkRoot)
+    0000004D E3               [19]  130 	ex	(sp), hl
+                                    131 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:279: while (chunk)
+    0000004E                        132 00107$:
+    0000004E DD 7E EF         [19]  133 	ld	a, -17 (ix)
+    00000051 DD B6 EE         [19]  134 	or	a, -18 (ix)
+    00000054 CAr4Br02         [10]  135 	jp	z, 00109$
+                                    136 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:281: u16 chunkSize = chunk->Size;
+    00000057 DD 7E EE         [19]  137 	ld	a, -18 (ix)
+    0000005A DD 77 F0         [19]  138 	ld	-16 (ix), a
+    0000005D DD 7E EF         [19]  139 	ld	a, -17 (ix)
+    00000060 DD 77 F1         [19]  140 	ld	-15 (ix), a
+    00000063 C1               [10]  141 	pop	bc
+    00000064 E1               [10]  142 	pop	hl
+    00000065 E5               [11]  143 	push	hl
+    00000066 C5               [11]  144 	push	bc
+    00000067 7E               [ 7]  145 	ld	a, (hl)
+    00000068 DD 77 FA         [19]  146 	ld	-6 (ix), a
+    0000006B 23               [ 6]  147 	inc	hl
+    0000006C 7E               [ 7]  148 	ld	a, (hl)
+    0000006D DD 77 FB         [19]  149 	ld	-5 (ix), a
+    00000070 DD 7E FA         [19]  150 	ld	a, -6 (ix)
+    00000073 DD 77 FC         [19]  151 	ld	-4 (ix), a
+    00000076 DD 7E FB         [19]  152 	ld	a, -5 (ix)
+    00000079 DD 77 FD         [19]  153 	ld	-3 (ix), a
+                                    154 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:282: if (chunkSize & MEM_CHUNK_FREE) // Free chunk
+    0000007C DD CB FD 7E      [20]  155 	bit	7, -3 (ix)
+    00000080 CAr3Br02         [10]  156 	jp	z, 00106$
+                                    157 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:284: chunkSize &= ~MEM_CHUNK_FREE;
+    00000083 DD 7E FC         [19]  158 	ld	a, -4 (ix)
+    00000086 DD 77 F8         [19]  159 	ld	-8 (ix), a
+    00000089 DD 7E FD         [19]  160 	ld	a, -3 (ix)
+    0000008C DD 77 F9         [19]  161 	ld	-7 (ix), a
+    0000008F DD 7E F8         [19]  162 	ld	a, -8 (ix)
+    00000092 DD 77 FC         [19]  163 	ld	-4 (ix), a
+    00000095 DD 7E F9         [19]  164 	ld	a, -7 (ix)
+    00000098 E6 7F            [ 7]  165 	and	a, #0x7f
+    0000009A DD 77 FD         [19]  166 	ld	-3 (ix), a
+    0000009D DD 7E FC         [19]  167 	ld	a, -4 (ix)
+    000000A0 DD 77 F2         [19]  168 	ld	-14 (ix), a
+    000000A3 DD 7E FD         [19]  169 	ld	a, -3 (ix)
+    000000A6 DD 77 F3         [19]  170 	ld	-13 (ix), a
+                                    171 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:285: if (chunkSize == size) // Re-use chunk
+    000000A9 DD 7E F2         [19]  172 	ld	a, -14 (ix)
+    000000AC DD 96 FE         [19]  173 	sub	a, -2 (ix)
+    000000AF 20 6E            [12]  174 	jr	nz, 00102$
+    000000B1 DD 7E F3         [19]  175 	ld	a, -13 (ix)
+    000000B4 DD 96 FF         [19]  176 	sub	a, -1 (ix)
+    000000B7 20 66            [12]  177 	jr	nz, 00102$
+                                    178 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:287: chunk->Size &= ~MEM_CHUNK_FREE;
+    000000B9 DD 7E FA         [19]  179 	ld	a, -6 (ix)
+    000000BC DD 77 FC         [19]  180 	ld	-4 (ix), a
+    000000BF DD 7E FB         [19]  181 	ld	a, -5 (ix)
+    000000C2 DD 77 FD         [19]  182 	ld	-3 (ix), a
+    000000C5 DD 7E FC         [19]  183 	ld	a, -4 (ix)
+    000000C8 DD 77 FA         [19]  184 	ld	-6 (ix), a
+    000000CB DD 7E FD         [19]  185 	ld	a, -3 (ix)
+    000000CE E6 7F            [ 7]  186 	and	a, #0x7f
+    000000D0 DD 77 FB         [19]  187 	ld	-5 (ix), a
+    000000D3 DD 7E FA         [19]  188 	ld	a, -6 (ix)
+    000000D6 DD 77 FC         [19]  189 	ld	-4 (ix), a
+    000000D9 DD 7E FB         [19]  190 	ld	a, -5 (ix)
+    000000DC DD 77 FD         [19]  191 	ld	-3 (ix), a
+    000000DF DD 6E F0         [19]  192 	ld	l, -16 (ix)
+    000000E2 DD 66 F1         [19]  193 	ld	h, -15 (ix)
+    000000E5 DD 7E FC         [19]  194 	ld	a, -4 (ix)
+    000000E8 77               [ 7]  195 	ld	(hl), a
+    000000E9 23               [ 6]  196 	inc	hl
+    000000EA DD 7E FD         [19]  197 	ld	a, -3 (ix)
+    000000ED 77               [ 7]  198 	ld	(hl), a
+                                    199 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:288: return (void*)((u16)chunk + sizeof(MemChunkHeader));
+    000000EE DD 7E EE         [19]  200 	ld	a, -18 (ix)
+    000000F1 DD 77 FC         [19]  201 	ld	-4 (ix), a
+    000000F4 DD 7E EF         [19]  202 	ld	a, -17 (ix)
+    000000F7 DD 77 FD         [19]  203 	ld	-3 (ix), a
+    000000FA 11 04 00         [10]  204 	ld	de, #0x0004
+    000000FD DD 6E FC         [19]  205 	ld	l, -4 (ix)
+    00000100 DD 66 FD         [19]  206 	ld	h, -3 (ix)
+    00000103 19               [11]  207 	add	hl, de
+    00000104 DD 75 FA         [19]  208 	ld	-6 (ix), l
+    00000107 DD 74 FB         [19]  209 	ld	-5 (ix), h
+    0000010A DD 7E FA         [19]  210 	ld	a, -6 (ix)
+    0000010D DD 77 FC         [19]  211 	ld	-4 (ix), a
+    00000110 DD 7E FB         [19]  212 	ld	a, -5 (ix)
+    00000113 DD 77 FD         [19]  213 	ld	-3 (ix), a
+    00000116 DD 5E FC         [19]  214 	ld	e, -4 (ix)
+    00000119 DD 56 FD         [19]  215 	ld	d, -3 (ix)
+    0000011C C3r4Er02         [10]  216 	jp	00110$
+    0000011F                        217 00102$:
+                                    218 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:290: u16 needSize = size + sizeof(MemChunkHeader);
+    0000011F DD 7E FE         [19]  219 	ld	a, -2 (ix)
+    00000122 DD 77 FA         [19]  220 	ld	-6 (ix), a
+    00000125 DD 7E FF         [19]  221 	ld	a, -1 (ix)
+    00000128 DD 77 FB         [19]  222 	ld	-5 (ix), a
+    0000012B 11 04 00         [10]  223 	ld	de, #0x0004
+    0000012E DD 6E FA         [19]  224 	ld	l, -6 (ix)
+    00000131 DD 66 FB         [19]  225 	ld	h, -5 (ix)
+    00000134 19               [11]  226 	add	hl, de
+    00000135 DD 75 FC         [19]  227 	ld	-4 (ix), l
+    00000138 DD 74 FD         [19]  228 	ld	-3 (ix), h
+    0000013B DD 7E FC         [19]  229 	ld	a, -4 (ix)
+    0000013E DD 77 F4         [19]  230 	ld	-12 (ix), a
+    00000141 DD 7E FD         [19]  231 	ld	a, -3 (ix)
+    00000144 DD 77 F5         [19]  232 	ld	-11 (ix), a
+                                    233 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:291: if (chunkSize > needSize) // Create new sub-chunk
+    00000147 DD 7E F4         [19]  234 	ld	a, -12 (ix)
+    0000014A DD 96 F2         [19]  235 	sub	a, -14 (ix)
+    0000014D DD 7E F5         [19]  236 	ld	a, -11 (ix)
+    00000150 DD 9E F3         [19]  237 	sbc	a, -13 (ix)
+    00000153 D2r3Br02         [10]  238 	jp	nc, 00106$
+                                    239 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:293: MemChunkHeader* newChunk = (MemChunkHeader*)((u16)chunk + needSize); // New free sub-chunk
+    00000156 DD 7E EE         [19]  240 	ld	a, -18 (ix)
+    00000159 DD 77 F6         [19]  241 	ld	-10 (ix), a
+    0000015C DD 7E EF         [19]  242 	ld	a, -17 (ix)
+    0000015F DD 77 F7         [19]  243 	ld	-9 (ix), a
+    00000162 DD 7E F4         [19]  244 	ld	a, -12 (ix)
+    00000165 DD 86 F6         [19]  245 	add	a, -10 (ix)
+    00000168 4F               [ 4]  246 	ld	c, a
+    00000169 DD 7E F5         [19]  247 	ld	a, -11 (ix)
+    0000016C DD 8E F7         [19]  248 	adc	a, -9 (ix)
+    0000016F DD 71 F8         [19]  249 	ld	-8 (ix), c
+    00000172 DD 77 F9         [19]  250 	ld	-7 (ix), a
+                                    251 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:294: newChunk->Size = (chunkSize - needSize) | MEM_CHUNK_FREE;
+    00000175 DD 7E F8         [19]  252 	ld	a, -8 (ix)
+    00000178 DD 77 FA         [19]  253 	ld	-6 (ix), a
+    0000017B DD 7E F9         [19]  254 	ld	a, -7 (ix)
+    0000017E DD 77 FB         [19]  255 	ld	-5 (ix), a
+    00000181 DD 7E F2         [19]  256 	ld	a, -14 (ix)
+    00000184 DD 96 F4         [19]  257 	sub	a, -12 (ix)
+    00000187 DD 77 FC         [19]  258 	ld	-4 (ix), a
+    0000018A DD 7E F3         [19]  259 	ld	a, -13 (ix)
+    0000018D DD 9E F5         [19]  260 	sbc	a, -11 (ix)
+    00000190 DD 77 FD         [19]  261 	ld	-3 (ix), a
+    00000193 DD 7E FC         [19]  262 	ld	a, -4 (ix)
+    00000196 DD 77 F4         [19]  263 	ld	-12 (ix), a
+    00000199 DD 7E FD         [19]  264 	ld	a, -3 (ix)
+    0000019C F6 80            [ 7]  265 	or	a, #0x80
+    0000019E DD 77 F5         [19]  266 	ld	-11 (ix), a
+    000001A1 DD 7E F4         [19]  267 	ld	a, -12 (ix)
+    000001A4 DD 77 FC         [19]  268 	ld	-4 (ix), a
+    000001A7 DD 7E F5         [19]  269 	ld	a, -11 (ix)
+    000001AA DD 77 FD         [19]  270 	ld	-3 (ix), a
+    000001AD DD 6E FA         [19]  271 	ld	l, -6 (ix)
+    000001B0 DD 66 FB         [19]  272 	ld	h, -5 (ix)
+    000001B3 DD 7E FC         [19]  273 	ld	a, -4 (ix)
+    000001B6 77               [ 7]  274 	ld	(hl), a
+    000001B7 23               [ 6]  275 	inc	hl
+    000001B8 DD 7E FD         [19]  276 	ld	a, -3 (ix)
+    000001BB 77               [ 7]  277 	ld	(hl), a
+                                    278 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:295: newChunk->Next = chunk->Next;
+    000001BC DD 6E F8         [19]  279 	ld	l, -8 (ix)
+    000001BF DD 66 F9         [19]  280 	ld	h, -7 (ix)
+    000001C2 23               [ 6]  281 	inc	hl
+    000001C3 23               [ 6]  282 	inc	hl
+    000001C4 DD 75 FA         [19]  283 	ld	-6 (ix), l
+    000001C7 DD 74 FB         [19]  284 	ld	-5 (ix), h
+    000001CA E1               [10]  285 	pop	hl
+    000001CB E5               [11]  286 	push	hl
+    000001CC 23               [ 6]  287 	inc	hl
+    000001CD 23               [ 6]  288 	inc	hl
+    000001CE DD 75 FC         [19]  289 	ld	-4 (ix), l
+    000001D1 DD 74 FD         [19]  290 	ld	-3 (ix), h
+    000001D4 7E               [ 7]  291 	ld	a, (hl)
+    000001D5 DD 77 F4         [19]  292 	ld	-12 (ix), a
+    000001D8 23               [ 6]  293 	inc	hl
+    000001D9 7E               [ 7]  294 	ld	a, (hl)
+    000001DA DD 77 F5         [19]  295 	ld	-11 (ix), a
+    000001DD DD 6E FA         [19]  296 	ld	l, -6 (ix)
+    000001E0 DD 66 FB         [19]  297 	ld	h, -5 (ix)
+    000001E3 DD 7E F4         [19]  298 	ld	a, -12 (ix)
+    000001E6 77               [ 7]  299 	ld	(hl), a
+    000001E7 23               [ 6]  300 	inc	hl
+    000001E8 DD 7E F5         [19]  301 	ld	a, -11 (ix)
+    000001EB 77               [ 7]  302 	ld	(hl), a
+                                    303 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:297: chunk->Size = size; // Allocated sub-chunk
+    000001EC DD 6E F0         [19]  304 	ld	l, -16 (ix)
+    000001EF DD 66 F1         [19]  305 	ld	h, -15 (ix)
+    000001F2 DD 7E FE         [19]  306 	ld	a, -2 (ix)
+    000001F5 77               [ 7]  307 	ld	(hl), a
+    000001F6 23               [ 6]  308 	inc	hl
+    000001F7 DD 7E FF         [19]  309 	ld	a, -1 (ix)
+    000001FA 77               [ 7]  310 	ld	(hl), a
+                                    311 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:298: chunk->Next = newChunk;
+    000001FB DD 6E FC         [19]  312 	ld	l, -4 (ix)
+    000001FE DD 66 FD         [19]  313 	ld	h, -3 (ix)
+    00000201 DD 7E F8         [19]  314 	ld	a, -8 (ix)
+    00000204 77               [ 7]  315 	ld	(hl), a
+    00000205 23               [ 6]  316 	inc	hl
+    00000206 DD 7E F9         [19]  317 	ld	a, -7 (ix)
+    00000209 77               [ 7]  318 	ld	(hl), a
+                                    319 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:300: return (void*)((u16)chunk + sizeof(MemChunkHeader));
+    0000020A DD 7E F6         [19]  320 	ld	a, -10 (ix)
+    0000020D DD 77 FC         [19]  321 	ld	-4 (ix), a
+    00000210 DD 7E F7         [19]  322 	ld	a, -9 (ix)
+    00000213 DD 77 FD         [19]  323 	ld	-3 (ix), a
+    00000216 11 04 00         [10]  324 	ld	de, #0x0004
+    00000219 DD 6E FC         [19]  325 	ld	l, -4 (ix)
+    0000021C DD 66 FD         [19]  326 	ld	h, -3 (ix)
+    0000021F 19               [11]  327 	add	hl, de
+    00000220 DD 75 FA         [19]  328 	ld	-6 (ix), l
+    00000223 DD 74 FB         [19]  329 	ld	-5 (ix), h
+    00000226 DD 7E FA         [19]  330 	ld	a, -6 (ix)
+    00000229 DD 77 FC         [19]  331 	ld	-4 (ix), a
+    0000022C DD 7E FB         [19]  332 	ld	a, -5 (ix)
+    0000022F DD 77 FD         [19]  333 	ld	-3 (ix), a
+    00000232 DD 5E FC         [19]  334 	ld	e, -4 (ix)
+    00000235 DD 56 FD         [19]  335 	ld	d, -3 (ix)
+    00000238 C3r4Er02         [10]  336 	jp	00110$
+    0000023B                        337 00106$:
+                                    338 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:303: chunk = chunk->Next;
+    0000023B E1               [10]  339 	pop	hl
+    0000023C E5               [11]  340 	push	hl
+    0000023D 23               [ 6]  341 	inc	hl
+    0000023E 23               [ 6]  342 	inc	hl
+    0000023F 7E               [ 7]  343 	ld	a, (hl)
+    00000240 DD 77 EE         [19]  344 	ld	-18 (ix), a
+    00000243 23               [ 6]  345 	inc	hl
+    00000244 7E               [ 7]  346 	ld	a, (hl)
+    00000245 DD 77 EF         [19]  347 	ld	-17 (ix), a
+    00000248 C3r4Er00         [10]  348 	jp	00107$
+    0000024B                        349 00109$:
+                                    350 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:305: return NULL;
+    0000024B 11 00 00         [10]  351 	ld	de, #0x0000
+    0000024E                        352 00110$:
+                                    353 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:306: }
+    0000024E DD F9            [10]  354 	ld	sp, ix
+    00000250 DD E1            [14]  355 	pop	ix
+    00000252 C9               [10]  356 	ret
+                                    357 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:310: void Mem_DynamicMerge()
+                                    358 ;	---------------------------------
+                                    359 ; Function Mem_DynamicMerge
+                                    360 ; ---------------------------------
+    00000253                        361 _Mem_DynamicMerge::
+    00000253 DD E5            [15]  362 	push	ix
+    00000255 DD 21 00 00      [14]  363 	ld	ix,	#0
+    00000259 DD 39            [15]  364 	add	ix, sp
+    0000025B 21 F8 FF         [10]  365 	ld	hl, #-8
+    0000025E 39               [11]  366 	add	hl, sp
+    0000025F F9               [ 6]  367 	ld	sp, hl
+                                    368 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:312: MemChunkHeader* chunk = g_MemChunkRoot;
+    00000260 ED 4Br00r00      [20]  369 	ld	bc, (_g_MemChunkRoot)
+                                    370 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:313: while (chunk)
+    00000264                        371 00106$:
+    00000264 78               [ 4]  372 	ld	a, b
+    00000265 B1               [ 4]  373 	or	a, c
+    00000266 28 71            [12]  374 	jr	z, 00109$
+                                    375 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:315: MemChunkHeader* nextChunk = chunk->Next;
+    00000268 21 02 00         [10]  376 	ld	hl, #0x0002
+    0000026B 09               [11]  377 	add	hl, bc
+    0000026C E3               [19]  378 	ex	(sp), hl
+    0000026D E1               [10]  379 	pop	hl
+    0000026E E5               [11]  380 	push	hl
+    0000026F 5E               [ 7]  381 	ld	e, (hl)
+    00000270 23               [ 6]  382 	inc	hl
+    00000271 56               [ 7]  383 	ld	d, (hl)
+                                    384 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:316: if ((nextChunk != NULL) && (chunk->Size & MEM_CHUNK_FREE) && (nextChunk->Size & MEM_CHUNK_FREE))
+    00000272 7A               [ 4]  385 	ld	a, d
+    00000273 B3               [ 4]  386 	or	a, e
+    00000274 28 5E            [12]  387 	jr	z, 00102$
+    00000276 DD 71 FA         [19]  388 	ld	-6 (ix), c
+    00000279 DD 70 FB         [19]  389 	ld	-5 (ix), b
+    0000027C 69               [ 4]  390 	ld	l, c
+    0000027D 60               [ 4]  391 	ld	h, b
+    0000027E 7E               [ 7]  392 	ld	a, (hl)
+    0000027F DD 77 FC         [19]  393 	ld	-4 (ix), a
+    00000282 23               [ 6]  394 	inc	hl
+    00000283 7E               [ 7]  395 	ld	a, (hl)
+    00000284 DD 77 FD         [19]  396 	ld	-3 (ix), a
+    00000287 DD CB FD 7E      [20]  397 	bit	7, -3 (ix)
+    0000028B 28 47            [12]  398 	jr	z, 00102$
+    0000028D 6B               [ 4]  399 	ld	l, e
+    0000028E 62               [ 4]  400 	ld	h, d
+    0000028F 7E               [ 7]  401 	ld	a, (hl)
+    00000290 23               [ 6]  402 	inc	hl
+    00000291 6E               [ 7]  403 	ld	l, (hl)
+    00000292 CB 7D            [ 8]  404 	bit	7, l
+    00000294 28 3E            [12]  405 	jr	z, 00102$
+                                    406 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:318: chunk->Size += (nextChunk->Size & ~MEM_CHUNK_FREE) + sizeof(MemChunkHeader);
+    00000296 CB BD            [ 8]  407 	res	7, l
+    00000298 C6 04            [ 7]  408 	add	a, #0x04
+    0000029A DD 77 FE         [19]  409 	ld	-2 (ix), a
+    0000029D 7D               [ 4]  410 	ld	a, l
+    0000029E CE 00            [ 7]  411 	adc	a, #0x00
+    000002A0 DD 77 FF         [19]  412 	ld	-1 (ix), a
+    000002A3 DD 7E FC         [19]  413 	ld	a, -4 (ix)
+    000002A6 DD 6E FD         [19]  414 	ld	l, -3 (ix)
+    000002A9 DD 86 FE         [19]  415 	add	a, -2 (ix)
+    000002AC 67               [ 4]  416 	ld	h, a
+    000002AD 7D               [ 4]  417 	ld	a, l
+    000002AE DD 8E FF         [19]  418 	adc	a, -1 (ix)
+    000002B1 DD 74 FE         [19]  419 	ld	-2 (ix), h
+    000002B4 DD 77 FF         [19]  420 	ld	-1 (ix), a
+    000002B7 DD 6E FA         [19]  421 	ld	l, -6 (ix)
+    000002BA DD 66 FB         [19]  422 	ld	h, -5 (ix)
+    000002BD DD 7E FE         [19]  423 	ld	a, -2 (ix)
+    000002C0 77               [ 7]  424 	ld	(hl), a
+    000002C1 23               [ 6]  425 	inc	hl
+    000002C2 DD 7E FF         [19]  426 	ld	a, -1 (ix)
+    000002C5 77               [ 7]  427 	ld	(hl), a
+                                    428 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:319: chunk->Next = nextChunk->Next; // Stay on the same chunk to merge following free chunks too
+    000002C6 EB               [ 4]  429 	ex	de, hl
+    000002C7 23               [ 6]  430 	inc	hl
+    000002C8 23               [ 6]  431 	inc	hl
+    000002C9 5E               [ 7]  432 	ld	e, (hl)
+    000002CA 23               [ 6]  433 	inc	hl
+    000002CB 56               [ 7]  434 	ld	d, (hl)
+    000002CC E1               [10]  435 	pop	hl
+    000002CD E5               [11]  436 	push	hl
+    000002CE 73               [ 7]  437 	ld	(hl), e
+    000002CF 23               [ 6]  438 	inc	hl
+    000002D0 72               [ 7]  439 	ld	(hl), d
+    000002D1 C3r64r02         [10]  440 	jp	00106$
+    000002D4                        441 00102$:
+                                    442 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:322: chunk = nextChunk;
+    000002D4 4B               [ 4]  443 	ld	c, e
+    000002D5 42               [ 4]  444 	ld	b, d
+    000002D6 C3r64r02         [10]  445 	jp	00106$
+    000002D9                        446 00109$:
+                                    447 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:324: }
+    000002D9 DD F9            [10]  448 	ld	sp, ix
+    000002DB DD E1            [14]  449 	pop	ix
+    000002DD C9               [10]  450 	ret
+                                    451 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:328: void Mem_DynamicFree(void* ptr)
+                                    452 ;	---------------------------------
+                                    453 ; Function Mem_DynamicFree
+                                    454 ; ---------------------------------
+    000002DE                        455 _Mem_DynamicFree::
+                                    456 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:330: MemChunkHeader* chunk = (MemChunkHeader*)((u16)ptr - sizeof(MemChunkHeader));
+    000002DE 7D               [ 4]  457 	ld	a, l
+    000002DF C6 FC            [ 7]  458 	add	a, #0xfc
+    000002E1 6F               [ 4]  459 	ld	l, a
+    000002E2 7C               [ 4]  460 	ld	a, h
+    000002E3 CE FF            [ 7]  461 	adc	a, #0xff
+    000002E5 67               [ 4]  462 	ld	h, a
+                                    463 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:331: chunk->Size |= MEM_CHUNK_FREE;
+    000002E6 4E               [ 7]  464 	ld	c, (hl)
+    000002E7 23               [ 6]  465 	inc	hl
+    000002E8 46               [ 7]  466 	ld	b, (hl)
+    000002E9 2B               [ 6]  467 	dec	hl
+    000002EA CB F8            [ 8]  468 	set	7, b
+    000002EC 71               [ 7]  469 	ld	(hl), c
+    000002ED 23               [ 6]  470 	inc	hl
+    000002EE 70               [ 7]  471 	ld	(hl), b
+                                    472 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:332: Mem_DynamicMerge();
+                                    473 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:333: }
+    000002EF C3r53r02         [10]  474 	jp	_Mem_DynamicMerge
+                                    475 	.area _CODE
+                                    476 	.area _INITIALIZER
+    00000000                        477 __xinit__g_MemChunkRoot:
+    00000000 00 00                  478 	.dw #0x0000
+                                    479 	.area _CABS (ABS)

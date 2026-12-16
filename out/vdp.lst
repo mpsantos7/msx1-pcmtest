@@ -1,0 +1,1667 @@
+                                      1 ;--------------------------------------------------------
+                                      2 ; File Created by SDCC : free open source ISO C Compiler
+                                      3 ; Version 4.6.0 #16555 (MINGW64)
+                                      4 ;--------------------------------------------------------
+                                      5 	.module vdp
+                                      6 	
+                                      7 	.optsdcc -mz80 sdcccall(1)
+                                      8 ;--------------------------------------------------------
+                                      9 ; Public variables in this module
+                                     10 ;--------------------------------------------------------
+                                     11 	.globl _g_VDPInitilized
+                                     12 	.globl _g_SpriteColorLow
+                                     13 	.globl _g_SpritePatternLow
+                                     14 	.globl _g_SpriteAttributeLow
+                                     15 	.globl _g_ScreenPatternLow
+                                     16 	.globl _g_ScreenColorLow
+                                     17 	.globl _g_ScreenLayoutLow
+                                     18 	.globl _g_VDP_Sprite
+                                     19 	.globl _g_VDP_Command
+                                     20 	.globl _g_VDP_Data
+                                     21 	.globl _g_VDP_REGSAV
+                                     22 	.globl _g_SLTSL
+                                     23 	.globl _g_GRPACY
+                                     24 	.globl _g_GRPACX
+                                     25 	.globl _g_LOGOPR
+                                     26 	.globl _g_CMASK
+                                     27 	.globl _g_CLOC
+                                     28 	.globl _g_FNKSTR
+                                     29 	.globl _g_GETPNT
+                                     30 	.globl _g_PUTPNT
+                                     31 	.globl _g_ATRBYT
+                                     32 	.globl _g_BDRCLR
+                                     33 	.globl _g_BAKCLR
+                                     34 	.globl _g_FORCLR
+                                     35 	.globl _g_CSRX
+                                     36 	.globl _g_CSRY
+                                     37 	.globl _g_CLIKSW
+                                     38 	.globl _g_MLTPAT
+                                     39 	.globl _g_MLTATR
+                                     40 	.globl _g_MLTCGP
+                                     41 	.globl _g_MLTCOL
+                                     42 	.globl _g_MLTNAM
+                                     43 	.globl _g_GRPPAT
+                                     44 	.globl _g_GRPATR
+                                     45 	.globl _g_GRPCGP
+                                     46 	.globl _g_GRPCOL
+                                     47 	.globl _g_GRPNAM
+                                     48 	.globl _g_T32PAT
+                                     49 	.globl _g_T32ATR
+                                     50 	.globl _g_T32CGP
+                                     51 	.globl _g_T32COL
+                                     52 	.globl _g_T32NAM
+                                     53 	.globl _g_TXTPAT
+                                     54 	.globl _g_TXTATR
+                                     55 	.globl _g_TXTCGP
+                                     56 	.globl _g_TXTCOL
+                                     57 	.globl _g_TXTNAM
+                                     58 	.globl _g_CLMLST
+                                     59 	.globl _g_CRTCNT
+                                     60 	.globl _g_LINLEN
+                                     61 	.globl _g_LINL32
+                                     62 	.globl _g_LINL40
+                                     63 	.globl _g_CHAR_16
+                                     64 	.globl _g_MSXMID
+                                     65 	.globl _g_MSXVER
+                                     66 	.globl _g_ROMVersion
+                                     67 	.globl _g_BASRVN
+                                     68 	.globl _g_VDP_DW
+                                     69 	.globl _g_VDP_DR
+                                     70 	.globl _g_CGTABL
+                                     71 	.globl _g_SVFFFD
+                                     72 	.globl _g_RG27SAV
+                                     73 	.globl _g_RG26SAV
+                                     74 	.globl _g_RG25SAV
+                                     75 	.globl _g_SVFFF8
+                                     76 	.globl _g_MINROM
+                                     77 	.globl _g_RG23SAV
+                                     78 	.globl _g_RG22SAV
+                                     79 	.globl _g_RG21SAV
+                                     80 	.globl _g_RG20SAV
+                                     81 	.globl _g_RG19SAV
+                                     82 	.globl _g_RG18SAV
+                                     83 	.globl _g_RG17SAV
+                                     84 	.globl _g_RG16SAV
+                                     85 	.globl _g_RG15SAV
+                                     86 	.globl _g_RG14SAV
+                                     87 	.globl _g_RG13SAV
+                                     88 	.globl _g_RG12SAV
+                                     89 	.globl _g_RG11SAV
+                                     90 	.globl _g_RG10SAV
+                                     91 	.globl _g_RG09SAV
+                                     92 	.globl _g_RG08SAV
+                                     93 	.globl _g_PROCNM
+                                     94 	.globl _g_SLTWRK
+                                     95 	.globl _g_SLTATR
+                                     96 	.globl _g_SLTTBL
+                                     97 	.globl _g_EXPTBL
+                                     98 	.globl _g_MNROM
+                                     99 	.globl _g_DRWANG
+                                    100 	.globl _g_DRWSCL
+                                    101 	.globl _g_DRWFLG
+                                    102 	.globl _g_GYPOS
+                                    103 	.globl _g_GXPOS
+                                    104 	.globl _g_BRDATR
+                                    105 	.globl _g_CASPRV
+                                    106 	.globl _g_OLDSCR
+                                    107 	.globl _g_SCRMOD
+                                    108 	.globl _g_FLBMEM
+                                    109 	.globl _g_KANAMD
+                                    110 	.globl _g_KANAST
+                                    111 	.globl _g_CAPST
+                                    112 	.globl _g_CSTYLE
+                                    113 	.globl _g_CSRSW
+                                    114 	.globl _g_INSFLG
+                                    115 	.globl _g_ESCCNT
+                                    116 	.globl _g_GRPHED
+                                    117 	.globl _g_WINWID
+                                    118 	.globl _g_LOWLIM
+                                    119 	.globl _g_INTCNT
+                                    120 	.globl _g_INTVAL
+                                    121 	.globl _g_JIFFY
+                                    122 	.globl _g_PADX
+                                    123 	.globl _g_PADY
+                                    124 	.globl _g_INTFLG
+                                    125 	.globl _g_RTYCNT
+                                    126 	.globl _g_TRPTBL
+                                    127 	.globl _g_HIMEM
+                                    128 	.globl _g_BOTTOM
+                                    129 	.globl _g_PATWRK
+                                    130 	.globl _g_LINWRK
+                                    131 	.globl _g_KEYBUF
+                                    132 	.globl _g_NEWKEY
+                                    133 	.globl _g_OLDKEY
+                                    134 	.globl _g_CLIKFL
+                                    135 	.globl _g_ONGSBF
+                                    136 	.globl _g_FNKFLG
+                                    137 	.globl _g_FNKSWI
+                                    138 	.globl _g_CODSAV
+                                    139 	.globl _g_FSTPOS
+                                    140 	.globl _g_LINTTB
+                                    141 	.globl _g_BASROM
+                                    142 	.globl _g_ENSTOP
+                                    143 	.globl _g_VCBC
+                                    144 	.globl _g_VCBB
+                                    145 	.globl _g_VCBA
+                                    146 	.globl _g_PLYCNT
+                                    147 	.globl _g_MUSICF
+                                    148 	.globl _g_QUEUEN
+                                    149 	.globl _g_MCLPTR
+                                    150 	.globl _g_MCLLEN
+                                    151 	.globl _g_SAVVOL
+                                    152 	.globl _g_VOICEN
+                                    153 	.globl _g_SAVSP
+                                    154 	.globl _g_PRSCNT
+                                    155 	.globl _g_LSTMOD
+                                    156 	.globl _g_LSTCOM
+                                    157 	.globl _g_COMMSK
+                                    158 	.globl _g_ESTBLS
+                                    159 	.globl _g_FLAGS
+                                    160 	.globl _g_ERRORS
+                                    161 	.globl _g_DATCNT
+                                    162 	.globl _g_DEVNUM
+                                    163 	.globl _g_OLDINT
+                                    164 	.globl _g_OLDSTT
+                                    165 	.globl _g_MEXBIh
+                                    166 	.globl _g_RSIQLN
+                                    167 	.globl _g_RSFCB
+                                    168 	.globl _g_TOCNT
+                                    169 	.globl _g_RSTMP
+                                    170 	.globl _g_YSAVE
+                                    171 	.globl _g_XSAVE
+                                    172 	.globl _g_NORUSE
+                                    173 	.globl _g_MODE
+                                    174 	.globl _g_ROMA
+                                    175 	.globl _g_CHRCNT
+                                    176 	.globl _g_EXBRSA
+                                    177 	.globl _g_AVCSAV
+                                    178 	.globl _g_ACPAGE
+                                    179 	.globl _g_DPPAGE
+                                    180 	.globl _g_RS2IQ
+                                    181 	.globl _g_VOICCQ
+                                    182 	.globl _g_VOICBQ
+                                    183 	.globl _g_VOICAQ
+                                    184 	.globl _g_QUEBAK
+                                    185 	.globl _g_QUETAB
+                                    186 	.globl _g_ASPCT2
+                                    187 	.globl _g_ASPCT1
+                                    188 	.globl _g_HEADER
+                                    189 	.globl _g_HIGH
+                                    190 	.globl _g_LOW
+                                    191 	.globl _g_CS240
+                                    192 	.globl _g_CS120
+                                    193 	.globl _g_REPCNT
+                                    194 	.globl _g_SCNCNT
+                                    195 	.globl _g_FRCNEW
+                                    196 	.globl _g_QUEUES
+                                    197 	.globl _g_MINUPD
+                                    198 	.globl _g_MAXUPD
+                                    199 	.globl _g_TRGFLG
+                                    200 	.globl _g_STATFL
+                                    201 	.globl _g_RG7SAV
+                                    202 	.globl _g_RG6SAV
+                                    203 	.globl _g_RG5SAV
+                                    204 	.globl _g_RG4SAV
+                                    205 	.globl _g_RG3SAV
+                                    206 	.globl _g_RG2SAV
+                                    207 	.globl _g_RG1SAV
+                                    208 	.globl _g_RG0SAV
+                                    209 	.globl _g_CNSDFG
+                                    210 	.globl _g_USRTAB
+                                    211 	.globl _g_CLPRIM
+                                    212 	.globl _g_WRPRIM
+                                    213 	.globl _g_RDPRIM
+                                    214 	.globl _VDP_SetModeFlag
+                                    215 	.globl _VDP_SetModeText1
+                                    216 	.globl _VDP_SetModeMultiColor
+                                    217 	.globl _VDP_SetModeGraphic1
+                                    218 	.globl _VDP_SetModeGraphic2
+                                    219 	.globl _VDP_ClearVRAM
+                                    220 	.globl _VDP_WriteVRAM_16K
+                                    221 	.globl _VDP_FillVRAM_16K
+                                    222 	.globl _VDP_ReadVRAM_16K
+                                    223 	.globl _VDP_Peek_16K
+                                    224 	.globl _VDP_Poke_16K
+                                    225 	.globl _VDP_Initialize
+                                    226 	.globl _VDP_SetMode
+                                    227 	.globl _VDP_GetVersion
+                                    228 	.globl _VDP_RegWrite
+                                    229 	.globl _VDP_RegWriteBak
+                                    230 	.globl _VDP_RegWriteBakMask
+                                    231 	.globl _VDP_ReadDefaultStatus
+                                    232 	.globl _VDP_SetLayoutTable
+                                    233 	.globl _VDP_SetColorTable
+                                    234 	.globl _VDP_SetPatternTable
+                                    235 	.globl _VDP_SetSpriteAttributeTable
+                                    236 	.globl _VDP_SetSpritePatternTable
+                                    237 	.globl _VDP_LoadSpritePattern
+                                    238 	.globl _VDP_SetSpriteSM1
+                                    239 	.globl _VDP_SetSprite
+                                    240 	.globl _VDP_SetSpritePosition
+                                    241 	.globl _VDP_SetSpritePositionX
+                                    242 	.globl _VDP_SetSpritePositionY
+                                    243 	.globl _VDP_SetSpritePattern
+                                    244 	.globl _VDP_SetSpriteColorSM1
+                                    245 	.globl _VDP_DisableSpritesFrom
+                                    246 	.globl _VDP_LoadPattern_GM2
+                                    247 	.globl _VDP_LoadColor_GM2
+                                    248 	.globl _VDP_WriteLayout_GM2
+                                    249 	.globl _VDP_FillLayout_GM2
+                                    250 ;--------------------------------------------------------
+                                    251 ; special function registers
+                                    252 ;--------------------------------------------------------
+                         000000A8   253 _io_PPI_Slot	=	0x00a8
+                         000000A9   254 _io_PPI_KBRead	=	0x00a9
+                         000000AA   255 _io_PPI_KBAccess	=	0x00aa
+                         000000AB   256 _io_PPI_Control	=	0x00ab
+                         00000098   257 _io_VDP_Data	=	0x0098
+                         00000099   258 _io_VDP_Reg	=	0x0099
+                         00000099   259 _io_VDP_Addr	=	0x0099
+                         00000099   260 _io_VDP_Stat	=	0x0099
+                         000000A0   261 _io_PSG_Reg	=	0x00a0
+                         000000A1   262 _io_PSG_Data	=	0x00a1
+                         000000A2   263 _io_PSG_Stat	=	0x00a2
+                         00000010   264 _io_PSG_Ext_Reg	=	0x0010
+                         00000011   265 _io_PSG_Ext_Data	=	0x0011
+                         00000012   266 _io_PSG_Ext_Stat	=	0x0012
+                         00000090   267 _io_Printer_Control	=	0x0090
+                         00000091   268 _io_Printer_Data	=	0x0091
+                         000000B4   269 _io_RTC_Reg	=	0x00b4
+                         000000B5   270 _io_RTC_Data	=	0x00b5
+                         000000E6   271 _io_Timer_Low	=	0x00e6
+                         000000E7   272 _io_Timer_High	=	0x00e7
+                                    273 ;--------------------------------------------------------
+                                    274 ; ram data
+                                    275 ;--------------------------------------------------------
+                                    276 	.area _DATA
+                         0000F3AE   277 _g_LINL40	=	0xf3ae
+                         0000F3AF   278 _g_LINL32	=	0xf3af
+                         0000F3B0   279 _g_LINLEN	=	0xf3b0
+                         0000F3B1   280 _g_CRTCNT	=	0xf3b1
+                         0000F3B2   281 _g_CLMLST	=	0xf3b2
+                         0000F3B3   282 _g_TXTNAM	=	0xf3b3
+                         0000F3B5   283 _g_TXTCOL	=	0xf3b5
+                         0000F3B7   284 _g_TXTCGP	=	0xf3b7
+                         0000F3B9   285 _g_TXTATR	=	0xf3b9
+                         0000F3BB   286 _g_TXTPAT	=	0xf3bb
+                         0000F3BD   287 _g_T32NAM	=	0xf3bd
+                         0000F3BF   288 _g_T32COL	=	0xf3bf
+                         0000F3C1   289 _g_T32CGP	=	0xf3c1
+                         0000F3C3   290 _g_T32ATR	=	0xf3c3
+                         0000F3C5   291 _g_T32PAT	=	0xf3c5
+                         0000F3C7   292 _g_GRPNAM	=	0xf3c7
+                         0000F3C9   293 _g_GRPCOL	=	0xf3c9
+                         0000F3CB   294 _g_GRPCGP	=	0xf3cb
+                         0000F3CD   295 _g_GRPATR	=	0xf3cd
+                         0000F3CF   296 _g_GRPPAT	=	0xf3cf
+                         0000F3D1   297 _g_MLTNAM	=	0xf3d1
+                         0000F3D3   298 _g_MLTCOL	=	0xf3d3
+                         0000F3D5   299 _g_MLTCGP	=	0xf3d5
+                         0000F3D7   300 _g_MLTATR	=	0xf3d7
+                         0000F3D9   301 _g_MLTPAT	=	0xf3d9
+                         0000F3DB   302 _g_CLIKSW	=	0xf3db
+                         0000F3DC   303 _g_CSRY	=	0xf3dc
+                         0000F3DD   304 _g_CSRX	=	0xf3dd
+                         0000F3E9   305 _g_FORCLR	=	0xf3e9
+                         0000F3EA   306 _g_BAKCLR	=	0xf3ea
+                         0000F3EB   307 _g_BDRCLR	=	0xf3eb
+                         0000F3F2   308 _g_ATRBYT	=	0xf3f2
+                         0000F3F8   309 _g_PUTPNT	=	0xf3f8
+                         0000F3FA   310 _g_GETPNT	=	0xf3fa
+                         0000F87F   311 _g_FNKSTR	=	0xf87f
+                         0000F92A   312 _g_CLOC	=	0xf92a
+                         0000F92C   313 _g_CMASK	=	0xf92c
+                         0000FB02   314 _g_LOGOPR	=	0xfb02
+                         0000FCB7   315 _g_GRPACX	=	0xfcb7
+                         0000FCB9   316 _g_GRPACY	=	0xfcb9
+                         0000FFFF   317 _g_SLTSL	=	0xffff
+    00000000                        318 _g_VDP_REGSAV::
+    00000000                        319 	.ds 28
+    0000001C                        320 _g_VDP_Data::
+    0000001C                        321 	.ds 2
+    0000001E                        322 _g_VDP_Command::
+    0000001E                        323 	.ds 15
+    0000002D                        324 _g_VDP_Sprite::
+    0000002D                        325 	.ds 4
+    00000031                        326 _g_ScreenLayoutLow::
+    00000031                        327 	.ds 2
+    00000033                        328 _g_ScreenColorLow::
+    00000033                        329 	.ds 2
+    00000035                        330 _g_ScreenPatternLow::
+    00000035                        331 	.ds 2
+    00000037                        332 _g_SpriteAttributeLow::
+    00000037                        333 	.ds 2
+    00000039                        334 _g_SpritePatternLow::
+    00000039                        335 	.ds 2
+    0000003B                        336 _g_SpriteColorLow::
+    0000003B                        337 	.ds 2
+                                    338 ;--------------------------------------------------------
+                                    339 ; ram data
+                                    340 ;--------------------------------------------------------
+                                    341 	.area _INITIALIZED
+    00000000                        342 _g_VDPInitilized::
+    00000000                        343 	.ds 1
+                                    344 ;--------------------------------------------------------
+                                    345 ; absolute ram data
+                                    346 ;--------------------------------------------------------
+                                    347 	.area _DABS (ABS)
+                                    348 	.area _DABS (ABS)
+                                    349 ;--------------------------------------------------------
+                                    350 ; global & static initialisations
+                                    351 ;--------------------------------------------------------
+                                    352 	.area _HOME
+                                    353 	.area _GSINIT
+                                    354 	.area _GSFINAL
+                                    355 	.area _GSINIT
+                                    356 ;--------------------------------------------------------
+                                    357 ; Home
+                                    358 ;--------------------------------------------------------
+                                    359 	.area _HOME
+                                    360 	.area _HOME
+                                    361 ;--------------------------------------------------------
+                                    362 ; code
+                                    363 ;--------------------------------------------------------
+                                    364 	.area _CODE
+                                    365 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:166: void VDP_SetModeFlag(u8 flag)
+                                    366 ;	---------------------------------
+                                    367 ; Function VDP_SetModeFlag
+                                    368 ; ---------------------------------
+    00000000                        369 _VDP_SetModeFlag::
+    00000000 5F               [ 4]  370 	ld	e, a
+                                    371 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:169: u8 reg1 = g_VDP_REGSAV[1];
+    00000001 3Ar01r00         [13]  372 	ld	a, (#_g_VDP_REGSAV + 1)
+                                    373 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:170: reg1 &= 0b11100111;
+    00000004 E6 E7            [ 7]  374 	and	a, #0xe7
+                                    375 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:171: if (flag & 0b00001)
+    00000006 CB 43            [ 8]  376 	bit	0, e
+    00000008 28 02            [12]  377 	jr	z, 00102$
+                                    378 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:172: reg1 |= 0b00010000;
+    0000000A CB E7            [ 8]  379 	set	4, a
+    0000000C                        380 00102$:
+                                    381 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:173: if (flag & 0b00010)
+    0000000C CB 4B            [ 8]  382 	bit	1, e
+    0000000E 28 02            [12]  383 	jr	z, 00104$
+                                    384 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:174: reg1 |= 0b00001000;
+    00000010 CB DF            [ 8]  385 	set	3, a
+    00000012                        386 00104$:
+                                    387 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:175: VDP_RegWriteBak(1, reg1);
+    00000012 6F               [ 4]  388 	ld	l, a
+    00000013 3E 01            [ 7]  389 	ld	a, #0x01
+    00000015 CDrF4r01         [17]  390 	call	_VDP_RegWriteBak
+                                    391 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:178: u8 reg0 = g_VDP_REGSAV[0];
+    00000018 3Ar00r00         [13]  392 	ld	a, (#_g_VDP_REGSAV + 0)
+                                    393 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:179: reg0 &= 0b11110001;
+    0000001B E6 F1            [ 7]  394 	and	a, #0xf1
+    0000001D 4F               [ 4]  395 	ld	c, a
+                                    396 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:180: flag >>= 1;
+    0000001E 7B               [ 4]  397 	ld	a, e
+    0000001F CB 3F            [ 8]  398 	srl	a
+                                    399 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:181: flag &= 0b00001110;
+    00000021 E6 0E            [ 7]  400 	and	a, #0x0e
+                                    401 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:182: reg0 |= flag;
+    00000023 B1               [ 4]  402 	or	a, c
+                                    403 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:183: VDP_RegWriteBak(0, reg0);
+    00000024 6F               [ 4]  404 	ld	l, a
+    00000025 AF               [ 4]  405 	xor	a, a
+                                    406 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:184: }
+    00000026 C3rF4r01         [10]  407 	jp	_VDP_RegWriteBak
+                         0000F380   408 _g_RDPRIM	=	0xf380
+                         0000F385   409 _g_WRPRIM	=	0xf385
+                         0000F38C   410 _g_CLPRIM	=	0xf38c
+                         0000F39A   411 _g_USRTAB	=	0xf39a
+                         0000F3DE   412 _g_CNSDFG	=	0xf3de
+                         0000F3DF   413 _g_RG0SAV	=	0xf3df
+                         0000F3E0   414 _g_RG1SAV	=	0xf3e0
+                         0000F3E1   415 _g_RG2SAV	=	0xf3e1
+                         0000F3E2   416 _g_RG3SAV	=	0xf3e2
+                         0000F3E3   417 _g_RG4SAV	=	0xf3e3
+                         0000F3E4   418 _g_RG5SAV	=	0xf3e4
+                         0000F3E5   419 _g_RG6SAV	=	0xf3e5
+                         0000F3E6   420 _g_RG7SAV	=	0xf3e6
+                         0000F3E7   421 _g_STATFL	=	0xf3e7
+                         0000F3E8   422 _g_TRGFLG	=	0xf3e8
+                         0000F3EC   423 _g_MAXUPD	=	0xf3ec
+                         0000F3EF   424 _g_MINUPD	=	0xf3ef
+                         0000F3F3   425 _g_QUEUES	=	0xf3f3
+                         0000F3F5   426 _g_FRCNEW	=	0xf3f5
+                         0000F3F6   427 _g_SCNCNT	=	0xf3f6
+                         0000F3F7   428 _g_REPCNT	=	0xf3f7
+                         0000F3FC   429 _g_CS120	=	0xf3fc
+                         0000F401   430 _g_CS240	=	0xf401
+                         0000F406   431 _g_LOW	=	0xf406
+                         0000F408   432 _g_HIGH	=	0xf408
+                         0000F40A   433 _g_HEADER	=	0xf40a
+                         0000F40B   434 _g_ASPCT1	=	0xf40b
+                         0000F40D   435 _g_ASPCT2	=	0xf40d
+                         0000F959   436 _g_QUETAB	=	0xf959
+                         0000F971   437 _g_QUEBAK	=	0xf971
+                         0000F975   438 _g_VOICAQ	=	0xf975
+                         0000F9F5   439 _g_VOICBQ	=	0xf9f5
+                         0000FA75   440 _g_VOICCQ	=	0xfa75
+                         0000FAF5   441 _g_RS2IQ	=	0xfaf5
+                         0000FAF5   442 _g_DPPAGE	=	0xfaf5
+                         0000FAF6   443 _g_ACPAGE	=	0xfaf6
+                         0000FAF7   444 _g_AVCSAV	=	0xfaf7
+                         0000FAF8   445 _g_EXBRSA	=	0xfaf8
+                         0000FAF9   446 _g_CHRCNT	=	0xfaf9
+                         0000FAFA   447 _g_ROMA	=	0xfafa
+                         0000FAFC   448 _g_MODE	=	0xfafc
+                         0000FAFD   449 _g_NORUSE	=	0xfafd
+                         0000FAFE   450 _g_XSAVE	=	0xfafe
+                         0000FB00   451 _g_YSAVE	=	0xfb00
+                         0000FB03   452 _g_RSTMP	=	0xfb03
+                         0000FB03   453 _g_TOCNT	=	0xfb03
+                         0000FB04   454 _g_RSFCB	=	0xfb04
+                         0000FB06   455 _g_RSIQLN	=	0xfb06
+                         0000FB07   456 _g_MEXBIh	=	0xfb07
+                         0000FB0C   457 _g_OLDSTT	=	0xfb0c
+                         0000FB0C   458 _g_OLDINT	=	0xfb0c
+                         0000FB16   459 _g_DEVNUM	=	0xfb16
+                         0000FB17   460 _g_DATCNT	=	0xfb17
+                         0000FB1A   461 _g_ERRORS	=	0xfb1a
+                         0000FB1B   462 _g_FLAGS	=	0xfb1b
+                         0000FB1C   463 _g_ESTBLS	=	0xfb1c
+                         0000FB1D   464 _g_COMMSK	=	0xfb1d
+                         0000FB1E   465 _g_LSTCOM	=	0xfb1e
+                         0000FB1F   466 _g_LSTMOD	=	0xfb1f
+                         0000FB35   467 _g_PRSCNT	=	0xfb35
+                         0000FB36   468 _g_SAVSP	=	0xfb36
+                         0000FB38   469 _g_VOICEN	=	0xfb38
+                         0000FB39   470 _g_SAVVOL	=	0xfb39
+                         0000FB3B   471 _g_MCLLEN	=	0xfb3b
+                         0000FB3C   472 _g_MCLPTR	=	0xfb3c
+                         0000FB3E   473 _g_QUEUEN	=	0xfb3e
+                         0000FB3F   474 _g_MUSICF	=	0xfb3f
+                         0000FB40   475 _g_PLYCNT	=	0xfb40
+                         0000FB41   476 _g_VCBA	=	0xfb41
+                         0000FB66   477 _g_VCBB	=	0xfb66
+                         0000FB8B   478 _g_VCBC	=	0xfb8b
+                         0000FBB0   479 _g_ENSTOP	=	0xfbb0
+                         0000FBB1   480 _g_BASROM	=	0xfbb1
+                         0000FBB2   481 _g_LINTTB	=	0xfbb2
+                         0000FBCA   482 _g_FSTPOS	=	0xfbca
+                         0000FBCC   483 _g_CODSAV	=	0xfbcc
+                         0000FBCD   484 _g_FNKSWI	=	0xfbcd
+                         0000FBCE   485 _g_FNKFLG	=	0xfbce
+                         0000FBD8   486 _g_ONGSBF	=	0xfbd8
+                         0000FBD9   487 _g_CLIKFL	=	0xfbd9
+                         0000FBDA   488 _g_OLDKEY	=	0xfbda
+                         0000FBE5   489 _g_NEWKEY	=	0xfbe5
+                         0000FBF0   490 _g_KEYBUF	=	0xfbf0
+                         0000FC18   491 _g_LINWRK	=	0xfc18
+                         0000FC40   492 _g_PATWRK	=	0xfc40
+                         0000FC48   493 _g_BOTTOM	=	0xfc48
+                         0000FC4A   494 _g_HIMEM	=	0xfc4a
+                         0000FC4C   495 _g_TRPTBL	=	0xfc4c
+                         0000FC9A   496 _g_RTYCNT	=	0xfc9a
+                         0000FC9B   497 _g_INTFLG	=	0xfc9b
+                         0000FC9C   498 _g_PADY	=	0xfc9c
+                         0000FC9D   499 _g_PADX	=	0xfc9d
+                         0000FC9E   500 _g_JIFFY	=	0xfc9e
+                         0000FCA0   501 _g_INTVAL	=	0xfca0
+                         0000FCA2   502 _g_INTCNT	=	0xfca2
+                         0000FCA4   503 _g_LOWLIM	=	0xfca4
+                         0000FCA5   504 _g_WINWID	=	0xfca5
+                         0000FCA6   505 _g_GRPHED	=	0xfca6
+                         0000FCA7   506 _g_ESCCNT	=	0xfca7
+                         0000FCA8   507 _g_INSFLG	=	0xfca8
+                         0000FCA9   508 _g_CSRSW	=	0xfca9
+                         0000FCAA   509 _g_CSTYLE	=	0xfcaa
+                         0000FCAB   510 _g_CAPST	=	0xfcab
+                         0000FCAC   511 _g_KANAST	=	0xfcac
+                         0000FCAD   512 _g_KANAMD	=	0xfcad
+                         0000FCAE   513 _g_FLBMEM	=	0xfcae
+                         0000FCAF   514 _g_SCRMOD	=	0xfcaf
+                         0000FCB0   515 _g_OLDSCR	=	0xfcb0
+                         0000FCB1   516 _g_CASPRV	=	0xfcb1
+                         0000FCB2   517 _g_BRDATR	=	0xfcb2
+                         0000FCB3   518 _g_GXPOS	=	0xfcb3
+                         0000FCB5   519 _g_GYPOS	=	0xfcb5
+                         0000FCBB   520 _g_DRWFLG	=	0xfcbb
+                         0000FCBC   521 _g_DRWSCL	=	0xfcbc
+                         0000FCBD   522 _g_DRWANG	=	0xfcbd
+                         0000FCC1   523 _g_MNROM	=	0xfcc1
+                         0000FCC1   524 _g_EXPTBL	=	0xfcc1
+                         0000FCC5   525 _g_SLTTBL	=	0xfcc5
+                         0000FCC9   526 _g_SLTATR	=	0xfcc9
+                         0000FD09   527 _g_SLTWRK	=	0xfd09
+                         0000FD89   528 _g_PROCNM	=	0xfd89
+                         0000FFE7   529 _g_RG08SAV	=	0xffe7
+                         0000FFE8   530 _g_RG09SAV	=	0xffe8
+                         0000FFE9   531 _g_RG10SAV	=	0xffe9
+                         0000FFEA   532 _g_RG11SAV	=	0xffea
+                         0000FFEB   533 _g_RG12SAV	=	0xffeb
+                         0000FFEC   534 _g_RG13SAV	=	0xffec
+                         0000FFED   535 _g_RG14SAV	=	0xffed
+                         0000FFEE   536 _g_RG15SAV	=	0xffee
+                         0000FFEF   537 _g_RG16SAV	=	0xffef
+                         0000FFF0   538 _g_RG17SAV	=	0xfff0
+                         0000FFF1   539 _g_RG18SAV	=	0xfff1
+                         0000FFF2   540 _g_RG19SAV	=	0xfff2
+                         0000FFF3   541 _g_RG20SAV	=	0xfff3
+                         0000FFF4   542 _g_RG21SAV	=	0xfff4
+                         0000FFF5   543 _g_RG22SAV	=	0xfff5
+                         0000FFF6   544 _g_RG23SAV	=	0xfff6
+                         0000FFF7   545 _g_MINROM	=	0xfff7
+                         0000FFF8   546 _g_SVFFF8	=	0xfff8
+                         0000FFFA   547 _g_RG25SAV	=	0xfffa
+                         0000FFFB   548 _g_RG26SAV	=	0xfffb
+                         0000FFFC   549 _g_RG27SAV	=	0xfffc
+                         0000FFFD   550 _g_SVFFFD	=	0xfffd
+                         00000004   551 _g_CGTABL	=	0x0004
+                         00000006   552 _g_VDP_DR	=	0x0006
+                         00000007   553 _g_VDP_DW	=	0x0007
+                         0000002B   554 _g_BASRVN	=	0x002b
+                         0000002B   555 _g_ROMVersion	=	0x002b
+                         0000002D   556 _g_MSXVER	=	0x002d
+                         0000002E   557 _g_MSXMID	=	0x002e
+                         00000034   558 _g_CHAR_16	=	0x0034
+                                    559 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:189: void VDP_SetModeText1()
+                                    560 ;	---------------------------------
+                                    561 ; Function VDP_SetModeText1
+                                    562 ; ---------------------------------
+    00000029                        563 _VDP_SetModeText1::
+                                    564 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:191: VDP_SetModeFlag(VDP_T1_MODE);
+    00000029 3E 01            [ 7]  565 	ld	a, #0x01
+    0000002B CDr00r00         [17]  566 	call	_VDP_SetModeFlag
+                                    567 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:192: VDP_SetLayoutTable(VDP_T1_ADDR_NT);
+    0000002E 21 00 00         [10]  568 	ld	hl, #0x0000
+    00000031 CDr2Dr02         [17]  569 	call	_VDP_SetLayoutTable
+                                    570 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:193: VDP_SetPatternTable(VDP_T1_ADDR_PT);
+    00000034 21 00 08         [10]  571 	ld	hl, #0x0800
+                                    572 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:194: }
+    00000037 C3r54r02         [10]  573 	jp	_VDP_SetPatternTable
+                                    574 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:200: void VDP_SetModeMultiColor()
+                                    575 ;	---------------------------------
+                                    576 ; Function VDP_SetModeMultiColor
+                                    577 ; ---------------------------------
+    0000003A                        578 _VDP_SetModeMultiColor::
+                                    579 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:202: VDP_SetModeFlag(VDP_MC_MODE);
+    0000003A 3E 02            [ 7]  580 	ld	a, #0x02
+    0000003C CDr00r00         [17]  581 	call	_VDP_SetModeFlag
+                                    582 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:203: VDP_SetLayoutTable(VDP_MC_ADDR_NT);
+    0000003F 21 00 08         [10]  583 	ld	hl, #0x0800
+    00000042 CDr2Dr02         [17]  584 	call	_VDP_SetLayoutTable
+                                    585 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:204: VDP_SetPatternTable(VDP_MC_ADDR_PT);
+    00000045 21 00 00         [10]  586 	ld	hl, #0x0000
+    00000048 CDr54r02         [17]  587 	call	_VDP_SetPatternTable
+                                    588 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:206: VDP_SetSpriteAttributeTable(VDP_MC_ADDR_SAT);
+    0000004B 21 00 1B         [10]  589 	ld	hl, #0x1b00
+    0000004E CDr6Fr02         [17]  590 	call	_VDP_SetSpriteAttributeTable
+                                    591 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:207: VDP_SetSpritePatternTable(VDP_MC_ADDR_SPT);
+    00000051 21 00 38         [10]  592 	ld	hl, #0x3800
+                                    593 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:209: }
+    00000054 C3rA0r02         [10]  594 	jp	_VDP_SetSpritePatternTable
+                                    595 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:215: void VDP_SetModeGraphic1()
+                                    596 ;	---------------------------------
+                                    597 ; Function VDP_SetModeGraphic1
+                                    598 ; ---------------------------------
+    00000057                        599 _VDP_SetModeGraphic1::
+                                    600 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:217: VDP_SetModeFlag(VDP_G1_MODE);
+    00000057 AF               [ 4]  601 	xor	a, a
+    00000058 CDr00r00         [17]  602 	call	_VDP_SetModeFlag
+                                    603 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:218: VDP_SetLayoutTable(VDP_G1_ADDR_NT);
+    0000005B 21 00 18         [10]  604 	ld	hl, #0x1800
+    0000005E CDr2Dr02         [17]  605 	call	_VDP_SetLayoutTable
+                                    606 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:219: VDP_SetColorTable(VDP_G1_ADDR_CT);
+    00000061 21 00 20         [10]  607 	ld	hl, #0x2000
+    00000064 CDr3Dr02         [17]  608 	call	_VDP_SetColorTable
+                                    609 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:220: VDP_SetPatternTable(VDP_G1_ADDR_PT);
+    00000067 21 00 00         [10]  610 	ld	hl, #0x0000
+    0000006A CDr54r02         [17]  611 	call	_VDP_SetPatternTable
+                                    612 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:222: VDP_SetSpriteAttributeTable(VDP_G1_ADDR_SAT);
+    0000006D 21 00 1B         [10]  613 	ld	hl, #0x1b00
+    00000070 CDr6Fr02         [17]  614 	call	_VDP_SetSpriteAttributeTable
+                                    615 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:223: VDP_SetSpritePatternTable(VDP_G1_ADDR_SPT);
+    00000073 21 00 38         [10]  616 	ld	hl, #0x3800
+                                    617 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:225: }
+    00000076 C3rA0r02         [10]  618 	jp	_VDP_SetSpritePatternTable
+                                    619 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:231: void VDP_SetModeGraphic2()
+                                    620 ;	---------------------------------
+                                    621 ; Function VDP_SetModeGraphic2
+                                    622 ; ---------------------------------
+    00000079                        623 _VDP_SetModeGraphic2::
+                                    624 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:233: VDP_SetModeFlag(VDP_G2_MODE);
+    00000079 3E 04            [ 7]  625 	ld	a, #0x04
+    0000007B CDr00r00         [17]  626 	call	_VDP_SetModeFlag
+                                    627 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:234: VDP_SetLayoutTable(VDP_G2_ADDR_NT);
+    0000007E 21 00 18         [10]  628 	ld	hl, #0x1800
+    00000081 CDr2Dr02         [17]  629 	call	_VDP_SetLayoutTable
+                                    630 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:235: VDP_SetColorTable(VDP_G2_ADDR_CT);
+    00000084 21 00 20         [10]  631 	ld	hl, #0x2000
+    00000087 CDr3Dr02         [17]  632 	call	_VDP_SetColorTable
+                                    633 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:236: VDP_SetPatternTable(VDP_G2_ADDR_PT);
+    0000008A 21 00 00         [10]  634 	ld	hl, #0x0000
+    0000008D CDr54r02         [17]  635 	call	_VDP_SetPatternTable
+                                    636 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:238: VDP_SetSpriteAttributeTable(VDP_G2_ADDR_SAT);
+    00000090 21 00 1B         [10]  637 	ld	hl, #0x1b00
+    00000093 CDr6Fr02         [17]  638 	call	_VDP_SetSpriteAttributeTable
+                                    639 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:239: VDP_SetSpritePatternTable(VDP_G2_ADDR_SPT);
+    00000096 21 00 38         [10]  640 	ld	hl, #0x3800
+                                    641 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:241: }
+    00000099 C3rA0r02         [10]  642 	jp	_VDP_SetSpritePatternTable
+                                    643 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:252: void VDP_ClearVRAM()
+                                    644 ;	---------------------------------
+                                    645 ; Function VDP_ClearVRAM
+                                    646 ; ---------------------------------
+    0000009C                        647 _VDP_ClearVRAM::
+                                    648 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:255: VDP_FillVRAM_16K(0, 0x0000, 0x4000);  // Clear 16 KB of VRAM
+    0000009C 21 00 40         [10]  649 	ld	hl, #0x4000
+    0000009F E5               [11]  650 	push	hl
+    000000A0 11 00 00         [10]  651 	ld	de, #0x0000
+    000000A3 AF               [ 4]  652 	xor	a, a
+    000000A4 CDrD1r00         [17]  653 	call	_VDP_FillVRAM_16K
+                                    654 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:264: }
+    000000A7 C9               [10]  655 	ret
+                                    656 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:275: void VDP_WriteVRAM_16K(const u8* src, u16 dest, u16 count)
+                                    657 ;	---------------------------------
+                                    658 ; Function VDP_WriteVRAM_16K
+                                    659 ; ---------------------------------
+    000000A8                        660 _VDP_WriteVRAM_16K::
+                                    661 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:344: __endasm;
+    000000A8 FD 21 02 00      [14]  662 	ld iy, #2
+    000000AC FD 39            [15]  663 	add iy, sp
+    000000AE 7B               [ 4]  664 	ld a, e
+    000000AF F3               [ 4]  665 	di
+    000000B0 D3 99            [11]  666 	out (0x99), a
+    000000B2 7A               [ 4]  667 	ld a, d
+    000000B3 E6 3F            [ 7]  668 	and a, #0x3F
+    000000B5 F6 40            [ 7]  669 	or a, #0x40
+    000000B7 FB               [ 4]  670 	ei
+    000000B8 D3 99            [11]  671 	out (0x99), a
+    000000BA FD 5E 00         [19]  672 	ld e, 0(iy)
+    000000BD FD 56 01         [19]  673 	ld d, 1(iy)
+    000000C0 0E 98            [ 7]  674 	ld c, #0x98
+    000000C2 43               [ 4]  675 	ld b, e
+    000000C3 1B               [ 6]  676 	dec de
+    000000C4 14               [ 4]  677 	inc d
+    000000C5                        678 wrt16_loop_start:
+    000000C5 ED A3            [16]  679 	outi
+    000000C7 C2rC5r00         [10]  680 	jp nz, wrt16_loop_start
+    000000CA 15               [ 4]  681 	dec d
+    000000CB C2rC5r00         [10]  682 	jp nz, wrt16_loop_start
+    000000CE                        683 wrt16_loop_end:
+                                    684 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:345: }
+    000000CE E1               [10]  685 	pop	hl
+    000000CF F1               [10]  686 	pop	af
+    000000D0 E9               [ 4]  687 	jp	(hl)
+                                    688 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:354: void VDP_FillVRAM_16K(u8 value, u16 dest, u16 count) __NAKED // Stack: 4 bytes
+                                    689 ;	---------------------------------
+                                    690 ; Function VDP_FillVRAM_16K
+                                    691 ; ---------------------------------
+    000000D1                        692 _VDP_FillVRAM_16K::
+                                    693 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:405: __endasm;
+    000000D1 4F               [ 4]  694 	ld c, a
+    000000D2 7B               [ 4]  695 	ld a, e
+    000000D3 F3               [ 4]  696 	di
+    000000D4 D3 99            [11]  697 	out (0x99), a
+    000000D6 7A               [ 4]  698 	ld a, d
+    000000D7 E6 3F            [ 7]  699 	and a, #0x3F
+    000000D9 F6 40            [ 7]  700 	or a, #0x40
+    000000DB D3 99            [11]  701 	out (0x99), a
+    000000DD FD E1            [14]  702 	pop iy
+    000000DF D1               [10]  703 	pop de
+    000000E0 79               [ 4]  704 	ld a, c
+    000000E1 43               [ 4]  705 	ld b, e
+    000000E2 1B               [ 6]  706 	dec de
+    000000E3 14               [ 4]  707 	inc d
+    000000E4                        708 fll16_loop_start:
+    000000E4 D3 98            [11]  709 	out (0x98), a
+    000000E6 00               [ 4]  710 	nop
+    000000E7 10 FB            [13]  711 	djnz fll16_loop_start
+    000000E9 15               [ 4]  712 	dec d
+    000000EA C2rE4r00         [10]  713 	jp nz, fll16_loop_start
+    000000ED                        714 fll16_loop_end:
+    000000ED FB               [ 4]  715 	ei
+    000000EE FD E9            [ 8]  716 	jp (iy)
+                                    717 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:406: }
+                                    718 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:524: void VDP_ReadVRAM_16K(u16 src, u8* dest, u16 count)
+                                    719 ;	---------------------------------
+                                    720 ; Function VDP_ReadVRAM_16K
+                                    721 ; ---------------------------------
+    000000F0                        722 _VDP_ReadVRAM_16K::
+                                    723 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:594: __endasm;
+    000000F0 FD 21 02 00      [14]  724 	ld iy, #2
+    000000F4 FD 39            [15]  725 	add iy, sp
+    000000F6 7D               [ 4]  726 	ld a, l
+    000000F7 F3               [ 4]  727 	di
+    000000F8 D3 99            [11]  728 	out (0x99), a
+    000000FA 7C               [ 4]  729 	ld a, h
+    000000FB E6 3F            [ 7]  730 	and a, #0x3F
+    000000FD FB               [ 4]  731 	ei
+    000000FE D3 99            [11]  732 	out (0x99), a
+    00000100 EB               [ 4]  733 	ex de, hl
+    00000101 FD 5E 00         [19]  734 	ld e, 0(iy)
+    00000104 FD 56 01         [19]  735 	ld d, 1(iy)
+    00000107 0E 98            [ 7]  736 	ld c, #0x98
+    00000109 43               [ 4]  737 	ld b, e
+    0000010A 1B               [ 6]  738 	dec de
+    0000010B 14               [ 4]  739 	inc d
+    0000010C                        740 rd16_loop_start:
+    0000010C ED A2            [16]  741 	ini
+    0000010E C2r0Cr01         [10]  742 	jp nz, rd16_loop_start
+    00000111 15               [ 4]  743 	dec d
+    00000112 C2r0Cr01         [10]  744 	jp nz, rd16_loop_start
+    00000115                        745 rd16_loop_end:
+                                    746 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:595: }
+    00000115 E1               [10]  747 	pop	hl
+    00000116 F1               [10]  748 	pop	af
+    00000117 E9               [ 4]  749 	jp	(hl)
+                                    750 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:605: u8 VDP_Peek_16K(u16 dest) __NAKED __PRESERVES(b, c, d, e, iyl, iyh)
+                                    751 ;	---------------------------------
+                                    752 ; Function VDP_Peek_16K
+                                    753 ; ---------------------------------
+    00000118                        754 _VDP_Peek_16K::
+                                    755 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:641: __endasm;
+    00000118 7D               [ 4]  756 	ld a, l
+    00000119 F3               [ 4]  757 	di
+    0000011A D3 99            [11]  758 	out (0x99), a
+    0000011C 7C               [ 4]  759 	ld a, h
+    0000011D E6 3F            [ 7]  760 	and a, #0x3F
+    0000011F D3 99            [11]  761 	out (0x99), a
+    00000121 29               [11]  762 	add hl, hl
+    00000122 FB               [ 4]  763 	ei
+    00000123 DB 98            [11]  764 	in a, (0x98)
+    00000125 C9               [10]  765 	ret
+                                    766 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:642: }
+                                    767 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:650: void VDP_Poke_16K(u8 val, u16 dest) __PRESERVES(c, h, l, iyl, iyh)
+                                    768 ;	---------------------------------
+                                    769 ; Function VDP_Poke_16K
+                                    770 ; ---------------------------------
+    00000126                        771 _VDP_Poke_16K::
+                                    772 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:687: __endasm;
+    00000126 47               [ 4]  773 	ld b, a
+    00000127 7B               [ 4]  774 	ld a, e
+    00000128 F3               [ 4]  775 	di
+    00000129 D3 99            [11]  776 	out (0x99), a
+    0000012B 7A               [ 4]  777 	ld a, d
+    0000012C E6 3F            [ 7]  778 	and a, #0x3F
+    0000012E F6 40            [ 7]  779 	or a, #0x40
+    00000130 D3 99            [11]  780 	out (0x99), a
+    00000132 13               [ 6]  781 	inc de
+    00000133 78               [ 4]  782 	ld a, b
+    00000134 FB               [ 4]  783 	ei
+    00000135 D3 98            [11]  784 	out (0x98), a
+                                    785 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:688: }
+    00000137 C9               [10]  786 	ret
+                                    787 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1460: void VDP_Initialize()
+                                    788 ;	---------------------------------
+                                    789 ; Function VDP_Initialize
+                                    790 ; ---------------------------------
+    00000138                        791 _VDP_Initialize::
+                                    792 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1468: __endasm;
+    00000138 21 DF F3         [10]  793 	ld hl, #0xF3DF
+    0000013B 11r00r00         [10]  794 	ld de, #_g_VDP_REGSAV+0
+    0000013E 01 08 00         [10]  795 	ld bc, #8
+    00000141 ED B0            [21]  796 	ldir
+                                    797 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1491: g_VDPInitilized = TRUE;
+    00000143 21r00r00         [10]  798 	ld	hl, #_g_VDPInitilized
+    00000146 36 01            [10]  799 	ld	(hl), #0x01
+                                    800 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1493: }
+    00000148 C9               [10]  801 	ret
+                                    802 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1501: void VDP_SetMode(const u8 mode)
+                                    803 ;	---------------------------------
+                                    804 ; Function VDP_SetMode
+                                    805 ; ---------------------------------
+    00000149                        806 _VDP_SetMode::
+    00000149 4F               [ 4]  807 	ld	c, a
+                                    808 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1504: if (!g_VDPInitilized)
+    0000014A 3Ar00r00         [13]  809 	ld	a, (_g_VDPInitilized+0)
+    0000014D B7               [ 4]  810 	or	a, a
+    0000014E 20 05            [12]  811 	jr	nz, 00102$
+                                    812 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1505: VDP_Initialize();
+    00000150 C5               [11]  813 	push	bc
+    00000151 CDr38r01         [17]  814 	call	_VDP_Initialize
+    00000154 C1               [10]  815 	pop	bc
+    00000155                        816 00102$:
+                                    817 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1512: g_VDP_Data.Mode = mode;
+    00000155 21r1Cr00         [10]  818 	ld	hl, #_g_VDP_Data
+                                    819 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1513: switch (mode)
+    00000158 79               [ 4]  820 	ld	a,c
+    00000159 77               [ 7]  821 	ld	(hl),a
+    0000015A B7               [ 4]  822 	or	a, a
+    0000015B 28 10            [12]  823 	jr	z, 00103$
+    0000015D 79               [ 4]  824 	ld	a, c
+    0000015E 3D               [ 4]  825 	dec	a
+    0000015F 28 12            [12]  826 	jr	z, 00104$
+    00000161 79               [ 4]  827 	ld	a, c
+    00000162 FE 02            [ 7]  828 	cp	a, #0x02
+    00000164 28 13            [12]  829 	jr	z, 00105$
+    00000166 D6 03            [ 7]  830 	sub	a, #0x03
+    00000168 28 15            [12]  831 	jr	z, 00106$
+    0000016A C3r82r01         [10]  832 	jp	00113$
+                                    833 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1520: case VDP_MODE_TEXT1:
+    0000016D                        834 00103$:
+                                    835 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1521: VDP_SetModeText1();
+    0000016D CDr29r00         [17]  836 	call	_VDP_SetModeText1
+                                    837 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1522: break;
+    00000170 C3r82r01         [10]  838 	jp	00113$
+                                    839 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1527: case VDP_MODE_MULTICOLOR:
+    00000173                        840 00104$:
+                                    841 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1528: VDP_SetModeMultiColor();
+    00000173 CDr3Ar00         [17]  842 	call	_VDP_SetModeMultiColor
+                                    843 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1529: break;
+    00000176 C3r82r01         [10]  844 	jp	00113$
+                                    845 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1534: case VDP_MODE_GRAPHIC1:
+    00000179                        846 00105$:
+                                    847 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1535: VDP_SetModeGraphic1();
+    00000179 CDr57r00         [17]  848 	call	_VDP_SetModeGraphic1
+                                    849 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1536: break;
+    0000017C C3r82r01         [10]  850 	jp	00113$
+                                    851 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1541: case VDP_MODE_GRAPHIC2:
+    0000017F                        852 00106$:
+                                    853 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1542: VDP_SetModeGraphic2();
+    0000017F CDr79r00         [17]  854 	call	_VDP_SetModeGraphic2
+                                    855 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.h:710: inline void VDP_EnableDisplay(bool enable) { VDP_RegWriteBakMask(1, (u8)~R01_BL, enable ? R01_BL : 0); }
+    00000182                        856 00113$:
+    00000182 3E 40            [ 7]  857 	ld	a, #0x40
+    00000184 F5               [11]  858 	push	af
+    00000185 33               [ 6]  859 	inc	sp
+    00000186 2E BF            [ 7]  860 	ld	l, #0xbf
+    00000188 3E 01            [ 7]  861 	ld	a, #0x01
+    0000018A CDr07r02         [17]  862 	call	_VDP_RegWriteBakMask
+                                    863 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.h:717: inline void VDP_EnableVBlank(bool enable) { VDP_RegWriteBakMask(1, (u8)~R01_IE0, enable ? R01_IE0 : 0); }
+    0000018D 3E 20            [ 7]  864 	ld	a, #0x20
+    0000018F F5               [11]  865 	push	af
+    00000190 33               [ 6]  866 	inc	sp
+    00000191 2E DF            [ 7]  867 	ld	l, #0xdf
+    00000193 3E 01            [ 7]  868 	ld	a, #0x01
+    00000195 CDr07r02         [17]  869 	call	_VDP_RegWriteBakMask
+                                    870 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1625: VDP_EnableVBlank(TRUE);
+                                    871 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1648: }
+    00000198 C9               [10]  872 	ret
+                                    873 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1654: u8 VDP_GetVersion() __NAKED
+                                    874 ;	---------------------------------
+                                    875 ; Function VDP_GetVersion
+                                    876 ; ---------------------------------
+    00000199                        877 _VDP_GetVersion::
+                                    878 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1723: __endasm;
+    00000199                        879 VDP_GetVersionAsm:
+    00000199 CDrB8r01         [17]  880 	call VDP_IsTMS9918A
+    0000019C C8               [11]  881 	ret z
+    0000019D 3E 01            [ 7]  882 	ld a, #1
+    0000019F F3               [ 4]  883 	di
+    000001A0 D3 99            [11]  884 	out (0x99), a
+    000001A2 3E 8F            [ 7]  885 	ld a, #(0x80 | 15)
+    000001A4 D3 99            [11]  886 	out (0x99), a
+    000001A6 DB 99            [11]  887 	in a, (0x99)
+    000001A8 E6 3E            [ 7]  888 	and #0b00111110
+    000001AA 0F               [ 4]  889 	rrca
+    000001AB 08               [ 4]  890 	ex af, af'					; '
+    000001AC AF               [ 4]  891 	xor a
+    000001AD D3 99            [11]  892 	out (0x99), a
+    000001AF 3E 8F            [ 7]  893 	ld a, #(0x80 | 15)
+    000001B1 FB               [ 4]  894 	ei
+    000001B2 D3 99            [11]  895 	out (0x99), a
+    000001B4 08               [ 4]  896 	ex af, af'					; '
+    000001B5 C0               [11]  897 	ret nz
+    000001B6 3C               [ 4]  898 	inc a
+    000001B7 C9               [10]  899 	ret
+    000001B8                        900 VDP_IsTMS9918A:
+    000001B8 AF               [ 4]  901 	xor a
+    000001B9 F3               [ 4]  902 	di
+    000001BA D3 99            [11]  903 	out (0x99), a
+    000001BC 3E 8F            [ 7]  904 	ld a, #(0x80 | 15)
+    000001BE D3 99            [11]  905 	out (0x99), a
+    000001C0 DB 99            [11]  906 	in a, (0x99)
+    000001C2                        907 VDP_IsTMS9918A_Wait:
+    000001C2 DB 99            [11]  908 	in a,(0x99)
+    000001C4 A7               [ 4]  909 	and a
+    000001C5 F2rC2r01         [10]  910 	jp p, VDP_IsTMS9918A_Wait
+    000001C8 3E 02            [ 7]  911 	ld a, #2
+    000001CA D3 99            [11]  912 	out (0x99), a
+    000001CC 3E 8F            [ 7]  913 	ld a, #(0x80 | 15)
+    000001CE D3 99            [11]  914 	out (0x99), a
+    000001D0 DB 99            [11]  915 	in a, (0x99)
+    000001D2 08               [ 4]  916 	ex af, af'					; '
+    000001D3 AF               [ 4]  917 	xor a
+    000001D4 D3 99            [11]  918 	out (0x99), a
+    000001D6 3E 8F            [ 7]  919 	ld a, #(0x80 | 15)
+    000001D8 D3 99            [11]  920 	out (0x99), a
+    000001DA 3A E6 F3         [13]  921 	ld a, (0xF3E6)
+    000001DD D3 99            [11]  922 	out (0x99), a
+    000001DF 3E 87            [ 7]  923 	ld a, #(0x80 | 7)
+    000001E1 FB               [ 4]  924 	ei
+    000001E2 D3 99            [11]  925 	out (0x99), a
+    000001E4 08               [ 4]  926 	ex af, af'					; '
+    000001E5 E6 40            [ 7]  927 	and #0b01000000
+    000001E7 C9               [10]  928 	ret
+                                    929 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1724: }
+                                    930 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1732: void VDP_RegWrite(u8 reg, u8 value) __PRESERVES(b, c, d, e, iyl, iyh)
+                                    931 ;	---------------------------------
+                                    932 ; Function VDP_RegWrite
+                                    933 ; ---------------------------------
+    000001E8                        934 _VDP_RegWrite::
+                                    935 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1746: __endasm;
+    000001E8 67               [ 4]  936 	ld h, a
+    000001E9 7D               [ 4]  937 	ld a, l
+    000001EA F3               [ 4]  938 	di
+    000001EB D3 99            [11]  939 	out (0x99), a
+    000001ED 7C               [ 4]  940 	ld a, h
+    000001EE C6 80            [ 7]  941 	add #0x80
+    000001F0 FB               [ 4]  942 	ei
+    000001F1 D3 99            [11]  943 	out (0x99), a
+                                    944 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1747: }
+    000001F3 C9               [10]  945 	ret
+                                    946 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1755: void VDP_RegWriteBak(u8 reg, u8 value) __PRESERVES(d, e, iyl, iyh)
+                                    947 ;	---------------------------------
+                                    948 ; Function VDP_RegWriteBak
+                                    949 ; ---------------------------------
+    000001F4                        950 _VDP_RegWriteBak::
+                                    951 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1775: __endasm;
+    000001F4 4F               [ 4]  952 	ld c, a
+    000001F5 7D               [ 4]  953 	ld a, l
+    000001F6 06 00            [ 7]  954 	ld b, #0
+    000001F8 21r00r00         [10]  955 	ld hl, #_g_VDP_REGSAV
+    000001FB 09               [11]  956 	add hl, bc
+    000001FC 77               [ 7]  957 	ld (hl), a
+    000001FD F3               [ 4]  958 	di
+    000001FE D3 99            [11]  959 	out (0x99), a
+    00000200 79               [ 4]  960 	ld a, c
+    00000201 C6 80            [ 7]  961 	add #0x80
+    00000203 FB               [ 4]  962 	ei
+    00000204 D3 99            [11]  963 	out (0x99), a
+                                    964 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1776: }
+    00000206 C9               [10]  965 	ret
+                                    966 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1785: void VDP_RegWriteBakMask(u8 reg, u8 mask, u8 flag)
+                                    967 ;	---------------------------------
+                                    968 ; Function VDP_RegWriteBakMask
+                                    969 ; ---------------------------------
+    00000207                        970 _VDP_RegWriteBakMask::
+    00000207 DD E5            [15]  971 	push	ix
+    00000209 DD 21 00 00      [14]  972 	ld	ix,	#0
+    0000020D DD 39            [15]  973 	add	ix, sp
+    0000020F 4F               [ 4]  974 	ld	c, a
+    00000210 5D               [ 4]  975 	ld	e, l
+                                    976 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1787: u8 value = g_VDP_REGSAV[reg];
+    00000211 21r00r00         [10]  977 	ld	hl, #_g_VDP_REGSAV+0
+    00000214 79               [ 4]  978 	ld	a, c
+    00000215 85               [ 4]  979 	add	a, l
+    00000216 6F               [ 4]  980 	ld	l, a
+    00000217 3E 00            [ 7]  981 	ld	a, #0x00
+    00000219 8C               [ 4]  982 	adc	a, h
+    0000021A 67               [ 4]  983 	ld	h, a
+    0000021B 7E               [ 7]  984 	ld	a, (hl)
+                                    985 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1788: value &= mask;
+    0000021C A3               [ 4]  986 	and	a, e
+                                    987 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1789: value |= flag;
+    0000021D DD B6 04         [19]  988 	or	a, 4 (ix)
+                                    989 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1790: VDP_RegWriteBak(reg, value);
+    00000220 6F               [ 4]  990 	ld	l, a
+    00000221 79               [ 4]  991 	ld	a, c
+    00000222 CDrF4r01         [17]  992 	call	_VDP_RegWriteBak
+                                    993 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1791: }
+    00000225 DD E1            [14]  994 	pop	ix
+    00000227 E1               [10]  995 	pop	hl
+    00000228 33               [ 6]  996 	inc	sp
+    00000229 E9               [ 4]  997 	jp	(hl)
+                                    998 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1795: u8 VDP_ReadDefaultStatus() __NAKED __PRESERVES(b, c, d, e, h, l, iyl, iyh)
+                                    999 ;	---------------------------------
+                                   1000 ; Function VDP_ReadDefaultStatus
+                                   1001 ; ---------------------------------
+    0000022A                       1002 _VDP_ReadDefaultStatus::
+                                   1003 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1800: __endasm;
+    0000022A DB 99            [11] 1004 	in a, (0x99)
+    0000022C C9               [10] 1005 	ret
+                                   1006 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1801: }
+                                   1007 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1818: void VDP_SetLayoutTable(VADDR addr)
+                                   1008 ;	---------------------------------
+                                   1009 ; Function VDP_SetLayoutTable
+                                   1010 ; ---------------------------------
+    0000022D                       1011 _VDP_SetLayoutTable::
+                                   1012 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1820: g_ScreenLayoutLow = (u16)addr;
+    0000022D 22r31r00         [16] 1013 	ld	(_g_ScreenLayoutLow), hl
+                                   1014 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1823: reg = (u8)(addr >> 10);
+    00000230 7C               [ 4] 1015 	ld	a, h
+    00000231 0F               [ 4] 1016 	rrca
+    00000232 0F               [ 4] 1017 	rrca
+    00000233 E6 3F            [ 7] 1018 	and	a, #0x3f
+    00000235 0E 00            [ 7] 1019 	ld	c, #0x00
+                                   1020 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1844: VDP_RegWrite(2, reg);
+    00000237 6F               [ 4] 1021 	ld	l, a
+    00000238 3E 02            [ 7] 1022 	ld	a, #0x02
+                                   1023 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1849: }
+    0000023A C3rE8r01         [10] 1024 	jp	_VDP_RegWrite
+                                   1025 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1853: void VDP_SetColorTable(VADDR addr)
+                                   1026 ;	---------------------------------
+                                   1027 ; Function VDP_SetColorTable
+                                   1028 ; ---------------------------------
+    0000023D                       1029 _VDP_SetColorTable::
+                                   1030 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1855: g_ScreenColorLow = (u16)addr;
+    0000023D 22r33r00         [16] 1031 	ld	(_g_ScreenColorLow), hl
+                                   1032 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1858: reg = (u8)(addr >> 6);
+    00000240 29               [11] 1033 	add	hl, hl
+    00000241 29               [11] 1034 	add	hl, hl
+    00000242 4C               [ 4] 1035 	ld	c, h
+                                   1036 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1859: switch (g_VDP_Data.Mode)
+    00000243 3Ar1Cr00         [13] 1037 	ld	a, (#_g_VDP_Data + 0)
+    00000246 FE 03            [ 7] 1038 	cp	a, #0x03
+    00000248 20 04            [12] 1039 	jr	nz, 00102$
+                                   1040 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1879: reg |= 0b1111111;
+    0000024A 79               [ 4] 1041 	ld	a, c
+    0000024B F6 7F            [ 7] 1042 	or	a, #0x7f
+    0000024D 4F               [ 4] 1043 	ld	c, a
+                                   1044 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1881: };	
+    0000024E                       1045 00102$:
+                                   1046 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1882: VDP_RegWrite(3, reg);
+    0000024E 69               [ 4] 1047 	ld	l, c
+    0000024F 3E 03            [ 7] 1048 	ld	a, #0x03
+                                   1049 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1890: }
+    00000251 C3rE8r01         [10] 1050 	jp	_VDP_RegWrite
+                                   1051 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1894: void VDP_SetPatternTable(VADDR addr)
+                                   1052 ;	---------------------------------
+                                   1053 ; Function VDP_SetPatternTable
+                                   1054 ; ---------------------------------
+    00000254                       1055 _VDP_SetPatternTable::
+                                   1056 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1896: g_ScreenPatternLow = (u16)addr;
+    00000254 22r35r00         [16] 1057 	ld	(_g_ScreenPatternLow), hl
+                                   1058 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1899: reg = (u8)(addr >> 11);
+    00000257 7C               [ 4] 1059 	ld	a, h
+    00000258 0F               [ 4] 1060 	rrca
+    00000259 0F               [ 4] 1061 	rrca
+    0000025A 0F               [ 4] 1062 	rrca
+    0000025B E6 1F            [ 7] 1063 	and	a, #0x1f
+    0000025D 4F               [ 4] 1064 	ld	c, a
+                                   1065 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1900: switch (g_VDP_Data.Mode)
+    0000025E 3Ar1Cr00         [13] 1066 	ld	a, (#_g_VDP_Data + 0)
+    00000261 FE 03            [ 7] 1067 	cp	a, #0x03
+    00000263 20 04            [12] 1068 	jr	nz, 00102$
+                                   1069 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1914: reg |= 0b11;
+    00000265 79               [ 4] 1070 	ld	a, c
+    00000266 F6 03            [ 7] 1071 	or	a, #0x03
+    00000268 4F               [ 4] 1072 	ld	c, a
+                                   1073 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1915: };
+    00000269                       1074 00102$:
+                                   1075 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1916: VDP_RegWrite(4, reg);
+    00000269 69               [ 4] 1076 	ld	l, c
+    0000026A 3E 04            [ 7] 1077 	ld	a, #0x04
+                                   1078 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1921: }
+    0000026C C3rE8r01         [10] 1079 	jp	_VDP_RegWrite
+                                   1080 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1935: void VDP_SetSpriteAttributeTable(VADDR addr)
+                                   1081 ;	---------------------------------
+                                   1082 ; Function VDP_SetSpriteAttributeTable
+                                   1083 ; ---------------------------------
+    0000026F                       1084 _VDP_SetSpriteAttributeTable::
+    0000026F EB               [ 4] 1085 	ex	de, hl
+                                   1086 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1937: g_SpriteAttributeLow = (u16)addr;
+    00000270 ED 53r37r00      [20] 1087 	ld	(_g_SpriteAttributeLow), de
+                                   1088 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1940: reg = (u8)(addr >> 7);
+    00000274 6B               [ 4] 1089 	ld	l, e
+    00000275 7A               [ 4] 1090 	ld	a, d
+    00000276 CB 3F            [ 8] 1091 	srl	a
+    00000278 CB 1D            [ 8] 1092 	rr	l
+    0000027A CB 3F            [ 8] 1093 	srl	a
+    0000027C CB 1D            [ 8] 1094 	rr	l
+    0000027E CB 3F            [ 8] 1095 	srl	a
+    00000280 CB 1D            [ 8] 1096 	rr	l
+    00000282 CB 3F            [ 8] 1097 	srl	a
+    00000284 CB 1D            [ 8] 1098 	rr	l
+    00000286 CB 3F            [ 8] 1099 	srl	a
+    00000288 CB 1D            [ 8] 1100 	rr	l
+    0000028A CB 3F            [ 8] 1101 	srl	a
+    0000028C CB 1D            [ 8] 1102 	rr	l
+    0000028E CB 3F            [ 8] 1103 	srl	a
+    00000290 CB 1D            [ 8] 1104 	rr	l
+                                   1105 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1963: VDP_RegWrite(5, reg);
+    00000292 3E 05            [ 7] 1106 	ld	a, #0x05
+    00000294 CDrE8r01         [17] 1107 	call	_VDP_RegWrite
+                                   1108 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1972: addr -= 0x200;
+    00000297 6B               [ 4] 1109 	ld	l, e
+    00000298 7A               [ 4] 1110 	ld	a, d
+    00000299 C6 FE            [ 7] 1111 	add	a, #0xfe
+    0000029B 67               [ 4] 1112 	ld	h, a
+    0000029C 22r3Br00         [16] 1113 	ld	(_g_SpriteColorLow), hl
+                                   1114 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1973: g_SpriteColorLow = (u16)addr;
+                                   1115 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1977: }
+    0000029F C9               [10] 1116 	ret
+                                   1117 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1983: void VDP_SetSpritePatternTable(VADDR addr)
+                                   1118 ;	---------------------------------
+                                   1119 ; Function VDP_SetSpritePatternTable
+                                   1120 ; ---------------------------------
+    000002A0                       1121 _VDP_SetSpritePatternTable::
+                                   1122 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1985: g_SpritePatternLow  = (u16)addr;
+    000002A0 22r39r00         [16] 1123 	ld	(_g_SpritePatternLow), hl
+                                   1124 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1990: u8 reg = (u8)(addr >> 11);
+    000002A3 7C               [ 4] 1125 	ld	a, h
+    000002A4 0F               [ 4] 1126 	rrca
+    000002A5 0F               [ 4] 1127 	rrca
+    000002A6 0F               [ 4] 1128 	rrca
+    000002A7 E6 1F            [ 7] 1129 	and	a, #0x1f
+    000002A9 0E 00            [ 7] 1130 	ld	c, #0x00
+                                   1131 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1991: VDP_RegWrite(6, reg);
+    000002AB 6F               [ 4] 1132 	ld	l, a
+    000002AC 3E 06            [ 7] 1133 	ld	a, #0x06
+                                   1134 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1993: }
+    000002AE C3rE8r01         [10] 1135 	jp	_VDP_RegWrite
+                                   1136 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1997: void VDP_LoadSpritePattern(const u8* addr, u8 index, u8 count)
+                                   1137 ;	---------------------------------
+                                   1138 ; Function VDP_LoadSpritePattern
+                                   1139 ; ---------------------------------
+    000002B1                       1140 _VDP_LoadSpritePattern::
+    000002B1 DD E5            [15] 1141 	push	ix
+    000002B3 DD 21 00 00      [14] 1142 	ld	ix,	#0
+    000002B7 DD 39            [15] 1143 	add	ix, sp
+    000002B9 4D               [ 4] 1144 	ld	c, l
+    000002BA 44               [ 4] 1145 	ld	b, h
+                                   1146 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1999: u16 low = g_SpritePatternLow;
+    000002BB ED 5Br39r00      [20] 1147 	ld	de, (_g_SpritePatternLow)
+                                   1148 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2000: low += (index * 8);
+    000002BF DD 6E 04         [19] 1149 	ld	l, 4 (ix)
+    000002C2 26 00            [ 7] 1150 	ld	h, #0x00
+    000002C4 29               [11] 1151 	add	hl, hl
+    000002C5 29               [11] 1152 	add	hl, hl
+    000002C6 29               [11] 1153 	add	hl, hl
+    000002C7 19               [11] 1154 	add	hl, de
+    000002C8 EB               [ 4] 1155 	ex	de, hl
+                                   1156 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2001: VDP_WriteVRAM(addr, low, g_SpritePatternHigh, count * 8);
+    000002C9 DD 6E 05         [19] 1157 	ld	l, 5 (ix)
+    000002CC 26 00            [ 7] 1158 	ld	h, #0x00
+    000002CE 29               [11] 1159 	add	hl, hl
+    000002CF 29               [11] 1160 	add	hl, hl
+    000002D0 29               [11] 1161 	add	hl, hl
+    000002D1 E5               [11] 1162 	push	hl
+    000002D2 69               [ 4] 1163 	ld	l, c
+    000002D3 60               [ 4] 1164 	ld	h, b
+    000002D4 CDrA8r00         [17] 1165 	call	_VDP_WriteVRAM_16K
+                                   1166 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2002: }
+    000002D7 DD E1            [14] 1167 	pop	ix
+    000002D9 E1               [10] 1168 	pop	hl
+    000002DA F1               [10] 1169 	pop	af
+    000002DB E9               [ 4] 1170 	jp	(hl)
+                                   1171 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2006: void VDP_SetSpriteSM1(u8 index, u8 x, u8 y, u8 shape, u8 color)
+                                   1172 ;	---------------------------------
+                                   1173 ; Function VDP_SetSpriteSM1
+                                   1174 ; ---------------------------------
+    000002DC                       1175 _VDP_SetSpriteSM1::
+    000002DC DD E5            [15] 1176 	push	ix
+    000002DE DD 21 00 00      [14] 1177 	ld	ix,	#0
+    000002E2 DD 39            [15] 1178 	add	ix, sp
+    000002E4 5F               [ 4] 1179 	ld	e, a
+    000002E5 4D               [ 4] 1180 	ld	c, l
+                                   1181 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2008: g_VDP_Sprite.Y = y;				// Y coordinate on screen (all lower priority sprite will be disable if equal to 216 or 0xD0)
+    000002E6 21r2Dr00         [10] 1182 	ld	hl, #_g_VDP_Sprite
+    000002E9 DD 7E 04         [19] 1183 	ld	a, 4 (ix)
+    000002EC 77               [ 7] 1184 	ld	(hl), a
+                                   1185 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2009: g_VDP_Sprite.X = x;				// X coordinate of the sprite
+    000002ED 23               [ 6] 1186 	inc	hl
+    000002EE 71               [ 7] 1187 	ld	(hl), c
+                                   1188 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2010: g_VDP_Sprite.Pattern = shape;	// Pattern index
+    000002EF 23               [ 6] 1189 	inc	hl
+    000002F0 DD 7E 05         [19] 1190 	ld	a, 5 (ix)
+    000002F3 77               [ 7] 1191 	ld	(hl), a
+                                   1192 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2011: g_VDP_Sprite.Color = color;		// Color index (Sprite Mode 1 only) + Early clock
+    000002F4 23               [ 6] 1193 	inc	hl
+    000002F5 DD 7E 06         [19] 1194 	ld	a, 6 (ix)
+    000002F8 77               [ 7] 1195 	ld	(hl), a
+                                   1196 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2013: u16 low = g_SpriteAttributeLow;
+    000002F9 ED 4Br37r00      [20] 1197 	ld	bc, (_g_SpriteAttributeLow)
+                                   1198 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2014: low += (index * 4);
+    000002FD 16 00            [ 7] 1199 	ld	d, #0x00
+    000002FF EB               [ 4] 1200 	ex	de, hl
+    00000300 29               [11] 1201 	add	hl, hl
+    00000301 29               [11] 1202 	add	hl, hl
+    00000302 09               [11] 1203 	add	hl, bc
+    00000303 EB               [ 4] 1204 	ex	de, hl
+                                   1205 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2015: VDP_WriteVRAM((u8*)&g_VDP_Sprite, low, g_SpriteAttributeHigh, 4);
+    00000304 21 04 00         [10] 1206 	ld	hl, #0x0004
+    00000307 E5               [11] 1207 	push	hl
+    00000308 21r2Dr00         [10] 1208 	ld	hl, #_g_VDP_Sprite
+    0000030B CDrA8r00         [17] 1209 	call	_VDP_WriteVRAM_16K
+                                   1210 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2016: }
+    0000030E DD E1            [14] 1211 	pop	ix
+    00000310 E1               [10] 1212 	pop	hl
+    00000311 F1               [10] 1213 	pop	af
+    00000312 33               [ 6] 1214 	inc	sp
+    00000313 E9               [ 4] 1215 	jp	(hl)
+                                   1216 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2020: void VDP_SetSprite(u8 index, u8 x, u8 y, u8 shape)
+                                   1217 ;	---------------------------------
+                                   1218 ; Function VDP_SetSprite
+                                   1219 ; ---------------------------------
+    00000314                       1220 _VDP_SetSprite::
+    00000314 DD E5            [15] 1221 	push	ix
+    00000316 DD 21 00 00      [14] 1222 	ld	ix,	#0
+    0000031A DD 39            [15] 1223 	add	ix, sp
+    0000031C 5F               [ 4] 1224 	ld	e, a
+    0000031D 55               [ 4] 1225 	ld	d, l
+                                   1226 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2022: g_VDP_Sprite.Y = y;				// Y coordinate on screen (all lower priority sprite will be disable if equal to 216 or 0xD0)
+    0000031E 01r2Dr00         [10] 1227 	ld	bc, #_g_VDP_Sprite+0
+    00000321 DD 7E 04         [19] 1228 	ld	a, 4 (ix)
+    00000324 02               [ 7] 1229 	ld	(bc), a
+                                   1230 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2023: g_VDP_Sprite.X = x;				// X coordinate of the sprite
+    00000325 21r2Er00         [10] 1231 	ld	hl, #(_g_VDP_Sprite + 1)
+    00000328 72               [ 7] 1232 	ld	(hl), d
+                                   1233 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2024: g_VDP_Sprite.Pattern = shape;	// Pattern index
+    00000329 03               [ 6] 1234 	inc	bc
+    0000032A 03               [ 6] 1235 	inc	bc
+    0000032B DD 7E 05         [19] 1236 	ld	a, 5 (ix)
+    0000032E 02               [ 7] 1237 	ld	(bc), a
+                                   1238 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2026: u16 low = g_SpriteAttributeLow;
+    0000032F ED 4Br37r00      [20] 1239 	ld	bc, (_g_SpriteAttributeLow)
+                                   1240 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2027: low += (index * 4);
+    00000333 16 00            [ 7] 1241 	ld	d, #0x00
+    00000335 EB               [ 4] 1242 	ex	de, hl
+    00000336 29               [11] 1243 	add	hl, hl
+    00000337 29               [11] 1244 	add	hl, hl
+    00000338 09               [11] 1245 	add	hl, bc
+    00000339 EB               [ 4] 1246 	ex	de, hl
+                                   1247 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2028: VDP_WriteVRAM((u8*)&g_VDP_Sprite, low, g_SpriteAttributeHigh, 3);
+    0000033A 21 03 00         [10] 1248 	ld	hl, #0x0003
+    0000033D E5               [11] 1249 	push	hl
+    0000033E 21r2Dr00         [10] 1250 	ld	hl, #_g_VDP_Sprite
+    00000341 CDrA8r00         [17] 1251 	call	_VDP_WriteVRAM_16K
+                                   1252 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2029: }
+    00000344 DD E1            [14] 1253 	pop	ix
+    00000346 E1               [10] 1254 	pop	hl
+    00000347 F1               [10] 1255 	pop	af
+    00000348 E9               [ 4] 1256 	jp	(hl)
+                                   1257 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2067: void VDP_SetSpritePosition(u8 index, u8 x, u8 y)
+                                   1258 ;	---------------------------------
+                                   1259 ; Function VDP_SetSpritePosition
+                                   1260 ; ---------------------------------
+    00000349                       1261 _VDP_SetSpritePosition::
+    00000349 DD E5            [15] 1262 	push	ix
+    0000034B DD 21 00 00      [14] 1263 	ld	ix,	#0
+    0000034F DD 39            [15] 1264 	add	ix, sp
+    00000351 5F               [ 4] 1265 	ld	e, a
+    00000352 4D               [ 4] 1266 	ld	c, l
+                                   1267 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2069: g_VDP_Sprite.Y = y;				// Y coordinate on screen (all lower priority sprite will be disable if equal to 216 or 0xD0)
+    00000353 21r2Dr00         [10] 1268 	ld	hl, #_g_VDP_Sprite+0
+    00000356 DD 7E 04         [19] 1269 	ld	a, 4 (ix)
+    00000359 77               [ 7] 1270 	ld	(hl), a
+                                   1271 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2070: g_VDP_Sprite.X = x;				// X coordinate of the sprite
+    0000035A 23               [ 6] 1272 	inc	hl
+    0000035B 71               [ 7] 1273 	ld	(hl), c
+                                   1274 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2072: u16 low = g_SpriteAttributeLow;
+    0000035C ED 4Br37r00      [20] 1275 	ld	bc, (_g_SpriteAttributeLow)
+                                   1276 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2073: low += (index * 4);
+    00000360 16 00            [ 7] 1277 	ld	d, #0x00
+    00000362 EB               [ 4] 1278 	ex	de, hl
+    00000363 29               [11] 1279 	add	hl, hl
+    00000364 29               [11] 1280 	add	hl, hl
+    00000365 09               [11] 1281 	add	hl, bc
+    00000366 EB               [ 4] 1282 	ex	de, hl
+                                   1283 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2074: VDP_WriteVRAM((u8*)&g_VDP_Sprite, low, g_SpriteAttributeHigh, 2);
+    00000367 21 02 00         [10] 1284 	ld	hl, #0x0002
+    0000036A E5               [11] 1285 	push	hl
+    0000036B 21r2Dr00         [10] 1286 	ld	hl, #_g_VDP_Sprite
+    0000036E CDrA8r00         [17] 1287 	call	_VDP_WriteVRAM_16K
+                                   1288 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2075: }
+    00000371 DD E1            [14] 1289 	pop	ix
+    00000373 E1               [10] 1290 	pop	hl
+    00000374 33               [ 6] 1291 	inc	sp
+    00000375 E9               [ 4] 1292 	jp	(hl)
+                                   1293 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2079: void VDP_SetSpritePositionX(u8 index, u8 x)
+                                   1294 ;	---------------------------------
+                                   1295 ; Function VDP_SetSpritePositionX
+                                   1296 ; ---------------------------------
+    00000376                       1297 _VDP_SetSpritePositionX::
+    00000376 4D               [ 4] 1298 	ld	c, l
+                                   1299 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2081: u16 low = g_SpriteAttributeLow;
+    00000377 ED 5Br37r00      [20] 1300 	ld	de, (_g_SpriteAttributeLow)
+                                   1301 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2082: low += (index * 4);
+    0000037B 6F               [ 4] 1302 	ld	l, a
+    0000037C 26 00            [ 7] 1303 	ld	h, #0x00
+    0000037E 29               [11] 1304 	add	hl, hl
+    0000037F 29               [11] 1305 	add	hl, hl
+    00000380 19               [11] 1306 	add	hl, de
+    00000381 EB               [ 4] 1307 	ex	de, hl
+                                   1308 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2083: VDP_Poke(x, ++low, g_SpriteAttributeHigh);
+    00000382 13               [ 6] 1309 	inc	de
+    00000383 79               [ 4] 1310 	ld	a, c
+                                   1311 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2084: }
+    00000384 C3r26r01         [10] 1312 	jp	_VDP_Poke_16K
+                                   1313 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2088: void VDP_SetSpritePositionY(u8 index, u8 y)
+                                   1314 ;	---------------------------------
+                                   1315 ; Function VDP_SetSpritePositionY
+                                   1316 ; ---------------------------------
+    00000387                       1317 _VDP_SetSpritePositionY::
+    00000387 4D               [ 4] 1318 	ld	c, l
+                                   1319 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2090: u16 low = g_SpriteAttributeLow;
+    00000388 ED 5Br37r00      [20] 1320 	ld	de, (_g_SpriteAttributeLow)
+                                   1321 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2091: low += (index * 4);
+    0000038C 6F               [ 4] 1322 	ld	l, a
+    0000038D 26 00            [ 7] 1323 	ld	h, #0x00
+    0000038F 29               [11] 1324 	add	hl, hl
+    00000390 29               [11] 1325 	add	hl, hl
+    00000391 19               [11] 1326 	add	hl, de
+    00000392 EB               [ 4] 1327 	ex	de, hl
+                                   1328 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2092: VDP_Poke(y, low, g_SpriteAttributeHigh);
+    00000393 79               [ 4] 1329 	ld	a, c
+                                   1330 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2093: }
+    00000394 C3r26r01         [10] 1331 	jp	_VDP_Poke_16K
+                                   1332 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2097: void VDP_SetSpritePattern(u8 index, u8 shape)
+                                   1333 ;	---------------------------------
+                                   1334 ; Function VDP_SetSpritePattern
+                                   1335 ; ---------------------------------
+    00000397                       1336 _VDP_SetSpritePattern::
+    00000397 4D               [ 4] 1337 	ld	c, l
+                                   1338 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2099: u16 low = g_SpriteAttributeLow + 2;
+    00000398 ED 5Br37r00      [20] 1339 	ld	de, (_g_SpriteAttributeLow)
+    0000039C 13               [ 6] 1340 	inc	de
+    0000039D 13               [ 6] 1341 	inc	de
+                                   1342 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2100: low += (index * 4);
+    0000039E 6F               [ 4] 1343 	ld	l, a
+    0000039F 26 00            [ 7] 1344 	ld	h, #0x00
+    000003A1 29               [11] 1345 	add	hl, hl
+    000003A2 29               [11] 1346 	add	hl, hl
+    000003A3 19               [11] 1347 	add	hl, de
+    000003A4 EB               [ 4] 1348 	ex	de, hl
+                                   1349 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2101: VDP_Poke(shape, low, g_SpriteAttributeHigh);
+    000003A5 79               [ 4] 1350 	ld	a, c
+                                   1351 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2102: }
+    000003A6 C3r26r01         [10] 1352 	jp	_VDP_Poke_16K
+                                   1353 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2106: void VDP_SetSpriteColorSM1(u8 index, u8 color)
+                                   1354 ;	---------------------------------
+                                   1355 ; Function VDP_SetSpriteColorSM1
+                                   1356 ; ---------------------------------
+    000003A9                       1357 _VDP_SetSpriteColorSM1::
+    000003A9 47               [ 4] 1358 	ld	b, a
+    000003AA 4D               [ 4] 1359 	ld	c, l
+                                   1360 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2108: u16 low = g_SpriteAttributeLow + 3;
+    000003AB 2Ar37r00         [16] 1361 	ld	hl, (_g_SpriteAttributeLow)
+    000003AE EB               [ 4] 1362 	ex	de, hl
+    000003AF 13               [ 6] 1363 	inc	de
+    000003B0 13               [ 6] 1364 	inc	de
+    000003B1 13               [ 6] 1365 	inc	de
+                                   1366 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2109: low += (index * 4);
+    000003B2 68               [ 4] 1367 	ld	l, b
+    000003B3 26 00            [ 7] 1368 	ld	h, #0x00
+    000003B5 29               [11] 1369 	add	hl, hl
+    000003B6 29               [11] 1370 	add	hl, hl
+    000003B7 19               [11] 1371 	add	hl, de
+    000003B8 EB               [ 4] 1372 	ex	de, hl
+                                   1373 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2110: VDP_Poke(color, low, g_SpriteAttributeHigh);
+    000003B9 79               [ 4] 1374 	ld	a, c
+                                   1375 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2111: }
+    000003BA C3r26r01         [10] 1376 	jp	_VDP_Poke_16K
+                                   1377 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2144: void VDP_DisableSpritesFrom(u8 index)
+                                   1378 ;	---------------------------------
+                                   1379 ; Function VDP_DisableSpritesFrom
+                                   1380 ; ---------------------------------
+    000003BD                       1381 _VDP_DisableSpritesFrom::
+                                   1382 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2151: VDP_SetSpritePositionY(index, y);
+    000003BD 2E D0            [ 7] 1383 	ld	l, #0xd0
+                                   1384 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2152: }
+    000003BF C3r87r03         [10] 1385 	jp	_VDP_SetSpritePositionY
+                                   1386 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2218: void VDP_LoadPattern_GM2(const u8* src, u8 count, u8 offset)
+                                   1387 ;	---------------------------------
+                                   1388 ; Function VDP_LoadPattern_GM2
+                                   1389 ; ---------------------------------
+    000003C2                       1390 _VDP_LoadPattern_GM2::
+    000003C2 DD E5            [15] 1391 	push	ix
+    000003C4 DD 21 00 00      [14] 1392 	ld	ix,	#0
+    000003C8 DD 39            [15] 1393 	add	ix, sp
+    000003CA 4D               [ 4] 1394 	ld	c, l
+    000003CB 44               [ 4] 1395 	ld	b, h
+                                   1396 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2220: u16 cnt = count == 0 ? 256 * 8 : count * 8;
+    000003CC DD 7E 04         [19] 1397 	ld	a, 4 (ix)
+    000003CF B7               [ 4] 1398 	or	a, a
+    000003D0 20 06            [12] 1399 	jr	nz, 00103$
+    000003D2 21 00 08         [10] 1400 	ld	hl, #0x0800
+    000003D5 C3rE0r03         [10] 1401 	jp	00104$
+    000003D8                       1402 00103$:
+    000003D8 DD 6E 04         [19] 1403 	ld	l, 4 (ix)
+    000003DB 26 00            [ 7] 1404 	ld	h, #0x00
+    000003DD 29               [11] 1405 	add	hl, hl
+    000003DE 29               [11] 1406 	add	hl, hl
+    000003DF 29               [11] 1407 	add	hl, hl
+    000003E0                       1408 00104$:
+                                   1409 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2221: u16 dst = g_ScreenPatternLow + (offset * 8);
+    000003E0 DD 5E 05         [19] 1410 	ld	e, 5 (ix)
+    000003E3 16 00            [ 7] 1411 	ld	d, #0x00
+    000003E5 EB               [ 4] 1412 	ex	de, hl
+    000003E6 29               [11] 1413 	add	hl, hl
+    000003E7 29               [11] 1414 	add	hl, hl
+    000003E8 29               [11] 1415 	add	hl, hl
+    000003E9 EB               [ 4] 1416 	ex	de, hl
+    000003EA FD 2Ar35r00      [20] 1417 	ld	iy, (_g_ScreenPatternLow)
+    000003EE FD 19            [15] 1418 	add	iy, de
+    000003F0 FD E5            [15] 1419 	push	iy
+    000003F2 D1               [10] 1420 	pop	de
+                                   1421 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2222: VDP_WriteVRAM(src, dst, g_ScreenPatternHigh, cnt);
+    000003F3 E5               [11] 1422 	push	hl
+    000003F4 C5               [11] 1423 	push	bc
+    000003F5 D5               [11] 1424 	push	de
+    000003F6 E5               [11] 1425 	push	hl
+    000003F7 69               [ 4] 1426 	ld	l, c
+    000003F8 60               [ 4] 1427 	ld	h, b
+    000003F9 CDrA8r00         [17] 1428 	call	_VDP_WriteVRAM_16K
+    000003FC D1               [10] 1429 	pop	de
+    000003FD C1               [10] 1430 	pop	bc
+    000003FE E1               [10] 1431 	pop	hl
+                                   1432 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2223: dst += 0x800;
+    000003FF 7A               [ 4] 1433 	ld	a, d
+    00000400 C6 08            [ 7] 1434 	add	a, #0x08
+    00000402 57               [ 4] 1435 	ld	d, a
+                                   1436 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2224: VDP_WriteVRAM(src, dst, g_ScreenPatternHigh, cnt);
+    00000403 E5               [11] 1437 	push	hl
+    00000404 C5               [11] 1438 	push	bc
+    00000405 D5               [11] 1439 	push	de
+    00000406 E5               [11] 1440 	push	hl
+    00000407 69               [ 4] 1441 	ld	l, c
+    00000408 60               [ 4] 1442 	ld	h, b
+    00000409 CDrA8r00         [17] 1443 	call	_VDP_WriteVRAM_16K
+    0000040C D1               [10] 1444 	pop	de
+    0000040D C1               [10] 1445 	pop	bc
+    0000040E E1               [10] 1446 	pop	hl
+                                   1447 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2225: dst += 0x800;
+    0000040F 7A               [ 4] 1448 	ld	a, d
+    00000410 C6 08            [ 7] 1449 	add	a, #0x08
+    00000412 57               [ 4] 1450 	ld	d, a
+                                   1451 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2226: VDP_WriteVRAM(src, dst, g_ScreenPatternHigh, cnt);
+    00000413 E5               [11] 1452 	push	hl
+    00000414 69               [ 4] 1453 	ld	l, c
+    00000415 60               [ 4] 1454 	ld	h, b
+    00000416 CDrA8r00         [17] 1455 	call	_VDP_WriteVRAM_16K
+                                   1456 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2227: }
+    00000419 DD E1            [14] 1457 	pop	ix
+    0000041B E1               [10] 1458 	pop	hl
+    0000041C F1               [10] 1459 	pop	af
+    0000041D E9               [ 4] 1460 	jp	(hl)
+                                   1461 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2231: void VDP_LoadColor_GM2(const u8* src, u8 count, u8 offset)
+                                   1462 ;	---------------------------------
+                                   1463 ; Function VDP_LoadColor_GM2
+                                   1464 ; ---------------------------------
+    0000041E                       1465 _VDP_LoadColor_GM2::
+    0000041E DD E5            [15] 1466 	push	ix
+    00000420 DD 21 00 00      [14] 1467 	ld	ix,	#0
+    00000424 DD 39            [15] 1468 	add	ix, sp
+    00000426 4D               [ 4] 1469 	ld	c, l
+    00000427 44               [ 4] 1470 	ld	b, h
+                                   1471 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2233: u16 cnt = count == 0 ? 256 * 8 : count * 8;
+    00000428 DD 7E 04         [19] 1472 	ld	a, 4 (ix)
+    0000042B B7               [ 4] 1473 	or	a, a
+    0000042C 20 06            [12] 1474 	jr	nz, 00103$
+    0000042E 21 00 08         [10] 1475 	ld	hl, #0x0800
+    00000431 C3r3Cr04         [10] 1476 	jp	00104$
+    00000434                       1477 00103$:
+    00000434 DD 6E 04         [19] 1478 	ld	l, 4 (ix)
+    00000437 26 00            [ 7] 1479 	ld	h, #0x00
+    00000439 29               [11] 1480 	add	hl, hl
+    0000043A 29               [11] 1481 	add	hl, hl
+    0000043B 29               [11] 1482 	add	hl, hl
+    0000043C                       1483 00104$:
+                                   1484 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2234: u16 dst = g_ScreenColorLow + (offset * 8);
+    0000043C DD 5E 05         [19] 1485 	ld	e, 5 (ix)
+    0000043F 16 00            [ 7] 1486 	ld	d, #0x00
+    00000441 EB               [ 4] 1487 	ex	de, hl
+    00000442 29               [11] 1488 	add	hl, hl
+    00000443 29               [11] 1489 	add	hl, hl
+    00000444 29               [11] 1490 	add	hl, hl
+    00000445 EB               [ 4] 1491 	ex	de, hl
+    00000446 FD 2Ar33r00      [20] 1492 	ld	iy, (_g_ScreenColorLow)
+    0000044A FD 19            [15] 1493 	add	iy, de
+    0000044C FD E5            [15] 1494 	push	iy
+    0000044E D1               [10] 1495 	pop	de
+                                   1496 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2235: VDP_WriteVRAM(src, dst, g_ScreenColorHigh, cnt);
+    0000044F E5               [11] 1497 	push	hl
+    00000450 C5               [11] 1498 	push	bc
+    00000451 D5               [11] 1499 	push	de
+    00000452 E5               [11] 1500 	push	hl
+    00000453 69               [ 4] 1501 	ld	l, c
+    00000454 60               [ 4] 1502 	ld	h, b
+    00000455 CDrA8r00         [17] 1503 	call	_VDP_WriteVRAM_16K
+    00000458 D1               [10] 1504 	pop	de
+    00000459 C1               [10] 1505 	pop	bc
+    0000045A E1               [10] 1506 	pop	hl
+                                   1507 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2236: dst += 0x800;
+    0000045B 7A               [ 4] 1508 	ld	a, d
+    0000045C C6 08            [ 7] 1509 	add	a, #0x08
+    0000045E 57               [ 4] 1510 	ld	d, a
+                                   1511 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2237: VDP_WriteVRAM(src, dst, g_ScreenColorHigh, cnt);
+    0000045F E5               [11] 1512 	push	hl
+    00000460 C5               [11] 1513 	push	bc
+    00000461 D5               [11] 1514 	push	de
+    00000462 E5               [11] 1515 	push	hl
+    00000463 69               [ 4] 1516 	ld	l, c
+    00000464 60               [ 4] 1517 	ld	h, b
+    00000465 CDrA8r00         [17] 1518 	call	_VDP_WriteVRAM_16K
+    00000468 D1               [10] 1519 	pop	de
+    00000469 C1               [10] 1520 	pop	bc
+    0000046A E1               [10] 1521 	pop	hl
+                                   1522 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2238: dst += 0x800;
+    0000046B 7A               [ 4] 1523 	ld	a, d
+    0000046C C6 08            [ 7] 1524 	add	a, #0x08
+    0000046E 57               [ 4] 1525 	ld	d, a
+                                   1526 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2239: VDP_WriteVRAM(src, dst, g_ScreenColorHigh, cnt);
+    0000046F E5               [11] 1527 	push	hl
+    00000470 69               [ 4] 1528 	ld	l, c
+    00000471 60               [ 4] 1529 	ld	h, b
+    00000472 CDrA8r00         [17] 1530 	call	_VDP_WriteVRAM_16K
+                                   1531 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2240: }
+    00000475 DD E1            [14] 1532 	pop	ix
+    00000477 E1               [10] 1533 	pop	hl
+    00000478 F1               [10] 1534 	pop	af
+    00000479 E9               [ 4] 1535 	jp	(hl)
+                                   1536 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2244: void VDP_WriteLayout_GM2(const u8* src, u8 dx, u8 dy, u8 nx, u8 ny)
+                                   1537 ;	---------------------------------
+                                   1538 ; Function VDP_WriteLayout_GM2
+                                   1539 ; ---------------------------------
+    0000047A                       1540 _VDP_WriteLayout_GM2::
+    0000047A DD E5            [15] 1541 	push	ix
+    0000047C DD 21 00 00      [14] 1542 	ld	ix,	#0
+    00000480 DD 39            [15] 1543 	add	ix, sp
+    00000482 F5               [11] 1544 	push	af
+    00000483 4D               [ 4] 1545 	ld	c, l
+    00000484 44               [ 4] 1546 	ld	b, h
+                                   1547 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2246: u16 dst = g_ScreenLayoutLow + (dy * 32) + dx;
+    00000485 DD 6E 05         [19] 1548 	ld	l, 5 (ix)
+    00000488 26 00            [ 7] 1549 	ld	h, #0x00
+    0000048A 29               [11] 1550 	add	hl, hl
+    0000048B 29               [11] 1551 	add	hl, hl
+    0000048C 29               [11] 1552 	add	hl, hl
+    0000048D 29               [11] 1553 	add	hl, hl
+    0000048E 29               [11] 1554 	add	hl, hl
+    0000048F ED 5Br31r00      [20] 1555 	ld	de, (_g_ScreenLayoutLow)
+    00000493 19               [11] 1556 	add	hl, de
+    00000494 DD 5E 04         [19] 1557 	ld	e, 4 (ix)
+    00000497 16 00            [ 7] 1558 	ld	d, #0x00
+    00000499 19               [11] 1559 	add	hl, de
+    0000049A E3               [19] 1560 	ex	(sp), hl
+                                   1561 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2247: for (u8 y = 0; y < ny; ++y)
+    0000049B 2E 00            [ 7] 1562 	ld	l, #0x00
+    0000049D                       1563 00103$:
+    0000049D 7D               [ 4] 1564 	ld	a, l
+    0000049E DD 96 07         [19] 1565 	sub	a, 7 (ix)
+    000004A1 30 30            [12] 1566 	jr	nc, 00105$
+                                   1567 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2249: VDP_WriteVRAM(src, dst, g_ScreenLayoutHigh, nx);
+    000004A3 DD 5E 06         [19] 1568 	ld	e, 6 (ix)
+    000004A6 16 00            [ 7] 1569 	ld	d, #0x00
+    000004A8 E5               [11] 1570 	push	hl
+    000004A9 C5               [11] 1571 	push	bc
+    000004AA D5               [11] 1572 	push	de
+    000004AB DD 5E FE         [19] 1573 	ld	e, -2 (ix)
+    000004AE DD 56 FF         [19] 1574 	ld	d, -1 (ix)
+    000004B1 69               [ 4] 1575 	ld	l, c
+    000004B2 60               [ 4] 1576 	ld	h, b
+    000004B3 CDrA8r00         [17] 1577 	call	_VDP_WriteVRAM_16K
+    000004B6 C1               [10] 1578 	pop	bc
+    000004B7 E1               [10] 1579 	pop	hl
+                                   1580 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2250: src += nx;
+    000004B8 79               [ 4] 1581 	ld	a, c
+    000004B9 DD 86 06         [19] 1582 	add	a, 6 (ix)
+    000004BC 4F               [ 4] 1583 	ld	c, a
+    000004BD 30 01            [12] 1584 	jr	nc, 00124$
+    000004BF 04               [ 4] 1585 	inc	b
+    000004C0                       1586 00124$:
+                                   1587 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2251: dst += 32;
+    000004C0 DD 7E FE         [19] 1588 	ld	a, -2 (ix)
+    000004C3 DD 56 FF         [19] 1589 	ld	d, -1 (ix)
+    000004C6 C6 20            [ 7] 1590 	add	a, #0x20
+    000004C8 5F               [ 4] 1591 	ld	e, a
+    000004C9 30 01            [12] 1592 	jr	nc, 00125$
+    000004CB 14               [ 4] 1593 	inc	d
+    000004CC                       1594 00125$:
+    000004CC 33               [ 6] 1595 	inc	sp
+    000004CD 33               [ 6] 1596 	inc	sp
+    000004CE D5               [11] 1597 	push	de
+                                   1598 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2247: for (u8 y = 0; y < ny; ++y)
+    000004CF 2C               [ 4] 1599 	inc	l
+    000004D0 C3r9Dr04         [10] 1600 	jp	00103$
+    000004D3                       1601 00105$:
+                                   1602 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2253: }
+    000004D3 DD F9            [10] 1603 	ld	sp, ix
+    000004D5 DD E1            [14] 1604 	pop	ix
+    000004D7 E1               [10] 1605 	pop	hl
+    000004D8 F1               [10] 1606 	pop	af
+    000004D9 F1               [10] 1607 	pop	af
+    000004DA E9               [ 4] 1608 	jp	(hl)
+                                   1609 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2257: void VDP_FillLayout_GM2(u8 value, u8 dx, u8 dy, u8 nx, u8 ny)
+                                   1610 ;	---------------------------------
+                                   1611 ; Function VDP_FillLayout_GM2
+                                   1612 ; ---------------------------------
+    000004DB                       1613 _VDP_FillLayout_GM2::
+    000004DB DD E5            [15] 1614 	push	ix
+    000004DD DD 21 00 00      [14] 1615 	ld	ix,	#0
+    000004E1 DD 39            [15] 1616 	add	ix, sp
+    000004E3 4F               [ 4] 1617 	ld	c, a
+    000004E4 45               [ 4] 1618 	ld	b, l
+                                   1619 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2259: u16 dst = g_ScreenLayoutLow + (dy * 32) + dx;
+    000004E5 DD 6E 04         [19] 1620 	ld	l, 4 (ix)
+    000004E8 26 00            [ 7] 1621 	ld	h, #0x00
+    000004EA 29               [11] 1622 	add	hl, hl
+    000004EB 29               [11] 1623 	add	hl, hl
+    000004EC 29               [11] 1624 	add	hl, hl
+    000004ED 29               [11] 1625 	add	hl, hl
+    000004EE 29               [11] 1626 	add	hl, hl
+    000004EF ED 5Br31r00      [20] 1627 	ld	de, (_g_ScreenLayoutLow)
+    000004F3 19               [11] 1628 	add	hl, de
+    000004F4 58               [ 4] 1629 	ld	e, b
+    000004F5 16 00            [ 7] 1630 	ld	d, #0x00
+    000004F7 19               [11] 1631 	add	hl, de
+    000004F8 EB               [ 4] 1632 	ex	de, hl
+                                   1633 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2260: for (u8 y = 0; y < ny; ++y)
+    000004F9 06 00            [ 7] 1634 	ld	b, #0x00
+    000004FB                       1635 00103$:
+    000004FB 78               [ 4] 1636 	ld	a, b
+    000004FC DD 96 06         [19] 1637 	sub	a, 6 (ix)
+    000004FF 30 17            [12] 1638 	jr	nc, 00105$
+                                   1639 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2262: VDP_FillVRAM(value, dst, g_ScreenLayoutHigh, nx);
+    00000501 DD 6E 05         [19] 1640 	ld	l, 5 (ix)
+    00000504 26 00            [ 7] 1641 	ld	h, #0x00
+    00000506 C5               [11] 1642 	push	bc
+    00000507 D5               [11] 1643 	push	de
+    00000508 E5               [11] 1644 	push	hl
+    00000509 79               [ 4] 1645 	ld	a, c
+    0000050A CDrD1r00         [17] 1646 	call	_VDP_FillVRAM_16K
+    0000050D D1               [10] 1647 	pop	de
+    0000050E C1               [10] 1648 	pop	bc
+                                   1649 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2263: dst += 32;
+    0000050F 21 20 00         [10] 1650 	ld	hl, #0x0020
+    00000512 19               [11] 1651 	add	hl, de
+    00000513 EB               [ 4] 1652 	ex	de, hl
+                                   1653 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2260: for (u8 y = 0; y < ny; ++y)
+    00000514 04               [ 4] 1654 	inc	b
+    00000515 C3rFBr04         [10] 1655 	jp	00103$
+    00000518                       1656 00105$:
+                                   1657 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2265: }
+    00000518 DD E1            [14] 1658 	pop	ix
+    0000051A E1               [10] 1659 	pop	hl
+    0000051B F1               [10] 1660 	pop	af
+    0000051C 33               [ 6] 1661 	inc	sp
+    0000051D E9               [ 4] 1662 	jp	(hl)
+                                   1663 	.area _CODE
+                                   1664 	.area _INITIALIZER
+    00000000                       1665 __xinit__g_VDPInitilized:
+    00000000 00                    1666 	.db #0x00	; 0
+                                   1667 	.area _CABS (ABS)
